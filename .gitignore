@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+venv/
+.env
+
+# Test artifacts
+tests/test-results.json
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build outputs
+dist/
+build/
+*.pptx
+*.pdf
+!assets/*.pptx
+!assets/*.pdf
+
+# Cache
+.cache/
+.parcel-cache/
+.eslintcache
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+pip-log.txt
+pip-delete-this-directory.txt

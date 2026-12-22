@@ -1,0 +1,1947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galileo GDS Complete Reference Guide</title>
+  <meta name="description" content="Comprehensive Galileo GDS commands reference with interactive terminal simulator">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#1B2A4A">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #1B2A4A;
+      --navy-dark: #0F1A33;
+      --orange: #E86C00;
+      --orange-light: #FF8C00;
+      --blue: #007BFF;
+      --green: #28A745;
+      --red: #DC3545;
+      --gray-50: #F0F4F8;
+      --gray-100: #E2E8F0;
+      --gray-200: #CBD5E1;
+      --gray-600: #475569;
+      --gray-700: #334155;
+      --gray-800: #1E293B;
+      --gray-900: #0F172A;
+      --white: #FFFFFF;
+      --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+      --shadow-md: 0 4px 6px -1px rgba(0,0,0,0.1);
+      --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1);
+      --radius: 8px;
+      --radius-lg: 12px;
+      --transition: all 0.2s ease;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--gray-50);
+      color: var(--gray-800);
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    .skip-link {
+      position: absolute; top: -40px; left: 0;
+      background: var(--navy); color: var(--white); padding: 8px 16px;
+      z-index: 100; transition: top 0.2s;
+    }
+    .skip-link:focus { top: 0; }
+
+    /* Header */
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: var(--shadow-md);
+    }
+    .header-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      text-decoration: none;
+      color: var(--white);
+    }
+    .logo-icon {
+      width: 40px; height: 40px;
+      background: var(--orange);
+      border-radius: var(--radius);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+    .logo-text h1 { font-size: 1.25rem; font-weight: 600; }
+    .logo-text span { font-size: 0.75rem; color: var(--gray-200); }
+
+    .nav-toggle { display: none; background: none; border: none; color: var(--white); font-size: 1.5rem; cursor: pointer; }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: var(--gray-200);
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+      font-size: 0.875rem;
+      font-weight: 500;
+      transition: var(--transition);
+    }
+    nav a:hover, nav a.active {
+      color: var(--white);
+      background: rgba(255,255,255,0.1);
+    }
+    nav a.active { background: var(--orange); }
+
+    /* Main Layout */
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 2rem 1.5rem;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 2rem;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      position: sticky;
+      top: 100px;
+      height: fit-content;
+      max-height: calc(100vh - 120px);
+      overflow-y: auto;
+    }
+    .sidebar-section {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 1rem;
+      margin-bottom: 1rem;
+      border: 1px solid var(--gray-100);
+    }
+    .sidebar-title {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--gray-600);
+      margin-bottom: 0.75rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--gray-100);
+    }
+    .sidebar-list { list-style: none; }
+    .sidebar-list li { margin: 0; }
+    .sidebar-list a {
+      display: block;
+      padding: 0.5rem 0.75rem;
+      color: var(--gray-700);
+      text-decoration: none;
+      font-size: 0.875rem;
+      border-radius: var(--radius);
+      transition: var(--transition);
+    }
+    .sidebar-list a:hover {
+      color: var(--orange);
+      background: var(--gray-50);
+    }
+    .sidebar-list a.active {
+      color: var(--orange);
+      background: #FFF7ED;
+      font-weight: 500;
+    }
+    .sidebar-sublist {
+      list-style: none;
+      margin-left: 1rem;
+      padding-top: 0.25rem;
+      border-left: 2px solid var(--gray-200);
+    }
+    .sidebar-sublist a {
+      font-size: 0.8125rem;
+      padding: 0.375rem 0.5rem;
+    }
+
+    /* Progress indicator */
+    .progress-bar {
+      position: fixed;
+      top: 0; left: 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--orange), var(--orange-light));
+      z-index: 100;
+      transform-origin: left;
+      transform: scaleX(0);
+    }
+
+    /* Content */
+    main { min-width: 0; }
+    .content-section {
+      background: var(--white);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border: 1px solid var(--gray-100);
+    }
+    .content-section:target {
+      animation: highlight 1s ease;
+    }
+    @keyframes highlight {
+      0% { box-shadow: 0 0 0 3px var(--orange); }
+      100% { box-shadow: var(--shadow-sm); }
+    }
+
+    h1 { font-size: 2rem; font-weight: 700; color: var(--navy); margin-bottom: 0.5rem; }
+    h2 { font-size: 1.5rem; font-weight: 600; color: var(--navy); margin: 2rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 2px solid var(--gray-100); }
+    h3 { font-size: 1.125rem; font-weight: 600; color: var(--gray-800); margin: 1.5rem 0 0.75rem; }
+    h4 { font-size: 1rem; font-weight: 600; color: var(--orange); margin: 1rem 0 0.5rem; }
+
+    p { margin-bottom: 1rem; color: var(--gray-700); }
+    ul, ol { margin: 1rem 0 1rem 1.5rem; }
+    li { margin: 0.5rem 0; color: var(--gray-700); }
+    li::marker { color: var(--orange); }
+
+    code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.875em;
+      background: var(--gray-100);
+      padding: 0.125rem 0.375rem;
+      border-radius: 4px;
+      color: var(--blue);
+    }
+    pre {
+      background: var(--navy-dark);
+      color: var(--gray-100);
+      padding: 1.5rem;
+      border-radius: var(--radius-lg);
+      overflow-x: auto;
+      margin: 1rem 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.875rem;
+      line-height: 1.6;
+    }
+    pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+
+    .command-block {
+      background: #FFF7ED;
+      border: 1px solid #FFEDD5;
+      border-left: 4px solid var(--orange);
+      padding: 1rem 1.5rem;
+      margin: 1rem 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .command-block .cmd { font-family: 'JetBrains Mono', monospace; color: var(--orange); font-weight: 500; }
+    .command-block .desc { color: var(--gray-600); margin-top: 0.25rem; font-size: 0.875rem; }
+
+    .example-block {
+      background: #F0FDF4;
+      border: 1px solid #DCFCE7;
+      border-left: 4px solid var(--green);
+      padding: 1rem 1.5rem;
+      margin: 1rem 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .example-block .ex-label { font-weight: 600; color: var(--green); margin-bottom: 0.5rem; }
+    .example-block code { background: none; color: var(--blue); }
+
+    .note-block {
+      background: #EFF6FF;
+      border: 1px solid #BFDBFE;
+      border-left: 4px solid var(--blue);
+      padding: 1rem 1.5rem;
+      margin: 1rem 0;
+      border-radius: 0 var(--radius) var(--radius) 0;
+    }
+    .note-block.warning {
+      background: #FFF7ED; border-color: #FFEDD5; border-left-color: var(--orange);
+    }
+    .note-block.danger {
+      background: #FEF2F2; border-color: #FECACA; border-left-color: var(--red);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 1.5rem 0;
+      font-size: 0.875rem;
+    }
+    th, td {
+      padding: 0.75rem 1rem;
+      text-align: left;
+      border: 1px solid var(--gray-200);
+    }
+    th {
+      background: var(--navy);
+      color: var(--white);
+      font-weight: 600;
+    }
+    tr:nth-child(even) { background: var(--gray-50); }
+    tr:hover { background: #FFF7ED; }
+
+    /* Terminal Simulator */
+    .terminal-container {
+      background: var(--navy-dark);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+      margin: 1.5rem 0;
+    }
+    .terminal-header {
+      background: #1E293B;
+      border-bottom: 1px solid #334155;
+      padding: 0.75rem 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .terminal-dots { display: flex; gap: 6px; }
+    .terminal-dots span {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--gray-600);
+    }
+    .terminal-dots span:first-child { background: #FF5F57; }
+    .terminal-dots span:nth-child(2) { background: #FFBD2E; }
+    .terminal-dots span:last-child { background: #28CA42; }
+    .terminal-title { margin-left: 0.5rem; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--gray-400); }
+    .terminal-status { margin-left: auto; font-family: 'JetBrains Mono', monospace; font-size: 0.75rem; color: var(--green); }
+    .terminal-body {
+      padding: 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8125rem;
+      line-height: 1.6;
+      max-height: 400px;
+      overflow-y: auto;
+      color: var(--gray-100);
+    }
+    .terminal-line { margin: 0.25rem 0; white-space: pre-wrap; word-break: break-word; }
+    .terminal-line.prompt { color: var(--orange); }
+    .terminal-line.success { color: var(--green); }
+    .terminal-line.error { color: var(--red); }
+    .terminal-line.info { color: var(--blue); }
+    .terminal-line.command { color: var(--gray-300); }
+    .terminal-input-line {
+      display: flex; align-items: center; gap: 0.5rem;
+      margin-top: 1rem; padding-top: 1rem; border-top: 1px solid #334155;
+    }
+    .terminal-input-line .prompt { color: var(--orange); }
+    .terminal-input {
+      flex: 1; background: transparent; border: none; outline: none;
+      font-family: 'JetBrains Mono', monospace; font-size: 0.8125rem;
+      color: var(--white); caret-color: var(--orange);
+    }
+    .terminal-input::placeholder { color: var(--gray-600); }
+
+    /* Quick Commands */
+    .quick-commands {
+      display: flex; flex-wrap: wrap; gap: 0.5rem;
+      margin: 1rem 0; padding: 1rem;
+      background: var(--gray-50); border-radius: var(--radius);
+    }
+    .quick-btn {
+      padding: 0.5rem 1rem;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius);
+      cursor: pointer;
+      color: var(--gray-700);
+      transition: var(--transition);
+    }
+    .quick-btn:hover {
+      border-color: var(--orange);
+      color: var(--orange);
+      background: #FFF7ED;
+    }
+
+    /* Demo Scenarios */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+    .demo-card {
+      background: var(--white);
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      transition: var(--transition);
+    }
+    .demo-card:hover {
+      border-color: var(--orange);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-2px);
+    }
+    .demo-title { font-weight: 600; color: var(--orange); margin-bottom: 0.5rem; }
+    .demo-desc { font-size: 0.875rem; color: var(--gray-600); margin-bottom: 1rem; }
+    .run-demo-btn {
+      width: 100%;
+      padding: 0.625rem 1rem;
+      font-size: 0.875rem;
+      font-weight: 500;
+      background: var(--orange);
+      color: var(--white);
+      border: none;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .run-demo-btn:hover { background: var(--orange-light); }
+    .run-demo-btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Command Reference Accordion */
+    .accordion {
+      border: 1px solid var(--gray-200);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      margin-top: 1.5rem;
+    }
+    .accordion-header {
+      background: var(--gray-50);
+      padding: 1rem 1.5rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 600;
+      color: var(--navy);
+      transition: var(--transition);
+    }
+    .accordion-header:hover { background: var(--gray-100); }
+    .accordion-icon { transition: transform 0.2s; }
+    .accordion[open] .accordion-icon { transform: rotate(90deg); }
+    .accordion-content {
+      padding: 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 1.5rem;
+    }
+    .ref-category h4 { color: var(--orange); margin-bottom: 0.75rem; font-size: 0.875rem; }
+    .ref-category code { display: block; margin: 0.375rem 0; font-size: 0.8125rem; }
+
+    /* Footer */
+    footer {
+      background: var(--navy);
+      color: var(--gray-300);
+      padding: 2rem 1.5rem;
+      margin-top: 3rem;
+    }
+    .footer-content { max-width: 1200px; margin: 0 auto; text-align: center; }
+    .footer-links { display: flex; justify-content: center; gap: 2rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .footer-links a { color: var(--gray-300); text-decoration: none; font-size: 0.875rem; transition: var(--transition); }
+    .footer-links a:hover { color: var(--orange); }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .container { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed; top: 0; left: -300px; width: 280px;
+        height: 100vh; z-index: 60; background: var(--white);
+        box-shadow: var(--shadow-lg); transition: left 0.3s ease;
+        padding: 5rem 0 0; max-height: 100vh;
+      }
+      .sidebar.open { left: 0; }
+      .sidebar-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 55; }
+      .sidebar-overlay.open { display: block; }
+      .nav-toggle { display: block; }
+      nav ul { display: none; }
+    }
+
+    /* Print styles */
+    @media print {
+      header, .sidebar, .terminal-input-line, .quick-commands, .demo-card, footer, .progress-bar { display: none !important; }
+      .container { grid-template-columns: 1fr; padding: 0; }
+      .content-section { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+      .terminal-container { background: #f5f5f5; color: #333; box-shadow: none; }
+      .terminal-body { color: #333; max-height: none; }
+      .terminal-header { background: #eee; }
+    }
+
+    /* Animations */
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .content-section { animation: fadeIn 0.4s ease forwards; }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div class="progress-bar" id="progress-bar" aria-hidden="true"></div>
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <header role="banner">
+    <div class="header-content">
+      <a href="#" class="logo" aria-label="Galileo GDS Guide Home">
+        <div class="logo-icon">G</div>
+        <div class="logo-text">
+          <h1>Galileo GDS Reference</h1>
+          <span>Travel Agency Training</span>
+        </div>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Toggle navigation" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+      <nav role="navigation" aria-label="Main navigation">
+        <ul>
+          <li><a href="#intro" class="active">Introduction</a></li>
+          <li><a href="#signin">Sign-In/Security</a></li>
+          <li><a href="#navigation">Navigation</a></li>
+          <li><a href="#codes">Airline/Airport Codes</a></li>
+          <li><a href="#availability">Availability</a></li>
+          <li><a href="#fares">Fares & Pricing</a></li>
+          <li><a href="#pnr">PNR Management</a></li>
+          <li><a href="#ticketing">Ticketing</a></li>
+          <li><a href="#queues">Queue Management</a></li>
+          <li><a href="#hotel-car">Hotel & Car</a></li>
+          <li><a href="#advanced">Advanced</a></li>
+          <li><a href="#demos">Practice Demos</a></li>
+          <li><a href="#quickref">Quick Reference</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <div class="container">
+    <aside class="sidebar" id="sidebar" role="complementary" aria-label="Table of contents">
+      <div class="sidebar-section">
+        <div class="sidebar-title">Contents</div>
+        <ul class="sidebar-list">
+          <li><a href="#intro">1. Introduction to Galileo GDS</a></li>
+          <li><a href="#signin">2. Sign-In / Sign-Out & Security</a>
+            <ul class="sidebar-sublist">
+              <li><a href="#signin-basic">Basic Sign-In Commands</a></li>
+              <li><a href="#signin-mgmt">Security & Agent Management</a></li>
+            </ul>
+          </li>
+          <li><a href="#navigation">3. Basic Navigation & Display</a>
+            <ul class="sidebar-sublist">
+              <li><a href="#nav-help">Help System</a></li>
+              <li><a href="#nav-sys">System Information</a></li>
+            </ul>
+          </li>
+          <li><a href="#codes">4. Airline & Airport Codes</a></li>
+          <li><a href="#availability">5. Availability & Schedule</a>
+            <ul class="sidebar-sublist">
+              <li><a href="#avail-basic">Basic Commands</a></li>
+              <li><a href="#avail-adv">Advanced Options</a></li>
+              <li><a href="#avail-sched">Schedule Display</a></li>
+            </ul>
+          </li>
+          <li><a href="#fares">6. Fare Display & Pricing</a>
+            <ul class="sidebar-sublist">
+              <li><a href="#fares-basic">Basic Fare Commands</a></li>
+              <li><a href="#fares-adv">Advanced Fare Commands</a></li>
+              <li><a href="#fares-codes">Fare Basis Codes</a></li>
+            </ul>
+          </li>
+          <li><a href="#pnr">7. PNR Creation & Management</a>
+            <ul class="sidebar-sublist">
+              <li><a href="#pnr-elements">5 Mandatory Elements</a></li>
+              <li><a href="#pnr-retrieve">Retrieval & Display</a></li>
+              <li><a href="#pnr-modify">Modification</a></li>
+              <li><a href="#pnr-ssr">SSR & Remarks</a></li>
+              <li><a href="#pnr-ff">Frequent Flyer & Seat Maps</a></li>
+            </ul>
+          </li>
+          <li><a href="#ticketing">8. Ticketing & Issuance</a>
+            <ul class="sidebar-sublist">
+              <li><a href="#tkt-workflow">Ticketing Workflow</a></li>
+              <li><a href="#tkt-commands">Issuance Commands</a></li>
+              <li><a href="#tkt-void">Void, Refund, Exchange</a></li>
+            </ul>
+          </li>
+          <li><a href="#queues">9. Queue Management</a></li>
+          <li><a href="#hotel-car">10. Hotel & Car Rental</a></li>
+          <li><a href="#advanced">11. Advanced Features</a></li>
+          <li><a href="#demos">12. Practice Demos</a>
+            <ul class="sidebar-sublist">
+              <li><a href="#demo-roundtrip">Round-Trip Booking</a></li>
+              <li><a href="#demo-multicity">Multi-City Itinerary</a></li>
+              <li><a href="#demo-family">Family Booking</a></li>
+              <li><a href="#demo-package">Flight+Hotel+Car Package</a></li>
+              <li><a href="#demo-schedule">Schedule Change Handling</a></li>
+            </ul>
+          </li>
+          <li><a href="#quickref">13. Quick Reference Card</a></li>
+          <li><a href="#resources">14. Resources & Next Steps</a></li>
+        </ul>
+      </div>
+    </aside>
+
+    <main id="main-content" role="main">
+      <!-- Introduction -->
+      <section class="content-section" id="intro" aria-labelledby="intro-heading">
+        <h1 id="intro-heading">Galileo GDS Complete Reference Guide</h1>
+        <p style="color: var(--orange); font-weight: 500; margin-bottom: 1.5rem;">From Beginner to Expert | Travel Agency Training Program</p>
+
+        <h2>What is Galileo?</h2>
+        <p><strong>Galileo</strong> is a Global Distribution System (GDS) owned by Travelport. It is used by travel agents worldwide to access real-time inventory for:</p>
+        <ul>
+          <li>Airline schedules, availability &amp; fares</li>
+          <li>Hotel availability &amp; rates worldwide</li>
+          <li>Car rental availability &amp; pricing</li>
+          <li>Cruise, rail, and tour package booking</li>
+        </ul>
+
+        <div class="note-block">
+          <strong>Key Competitors:</strong> Amadeus, Sabre, Worldspan (also Travelport). Galileo uses a command-line interface (Cryptic format) as its foundation, with GUI options: Galileo Viewpoint (Windows) and Smartpoint (Web).
+        </div>
+
+        <h2>System Architecture</h2>
+        <ul>
+          <li><strong>Host System:</strong> Mainframe processors handling transactions</li>
+          <li><strong>Communication:</strong> TCP/IP, X.25, or dedicated lines</li>
+          <li><strong>Access Methods:</strong>
+            <ul>
+              <li>Classic Terminal (Cryptic/Command-line)</li>
+              <li>Galileo Viewpoint (GUI for Windows)</li>
+              <li>Galileo Smartpoint (Web-based)</li>
+              <li>Web Services / API (XML/JSON)</li>
+            </ul>
+          </li>
+          <li><strong>Data Centers:</strong> Multiple redundant locations worldwide</li>
+          <li><strong>Response Time:</strong> Sub-second for most queries</li>
+        </ul>
+
+        <h2>How to Use This Guide</h2>
+        <ol>
+          <li>Start with the sidebar navigation to jump to any section</li>
+          <li>Use the <strong>interactive terminal</strong> below to practice commands in real-time</li>
+          <li>Run the <strong>guided demo scenarios</strong> to see complete workflows</li>
+          <li>Reference the <strong>Quick Reference Card</strong> for daily use</li>
+        </ol>
+
+        <h2>Interactive Terminal Simulator</h2>
+        <p>Practice Galileo commands directly in this browser-based terminal. Type commands or click quick buttons.</p>
+
+        <div class="terminal-container" role="region" aria-label="Galileo Terminal Simulator">
+          <div class="terminal-header">
+            <div class="terminal-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+            <span class="terminal-title">GALILEO TERMINAL</span>
+            <span class="terminal-status" id="terminal-status">Agent: TRAIN001 | PCC: DEMO123</span>
+          </div>
+          <div class="terminal-body" id="terminal-output" aria-live="polite">
+            <div class="terminal-line success">Welcome to Galileo GDS Training Simulator</div>
+            <div class="terminal-line info">Type <span style="color:var(--orange)">HELP</span> for available commands or click quick buttons below.</div>
+            <div class="terminal-line prompt"><span class="prompt">></span> <span class="cursor" aria-hidden="true">_</span></div>
+          </div>
+          <div class="terminal-input-line">
+            <span class="prompt">></span>
+            <input type="text" class="terminal-input" id="terminal-input" placeholder="Enter Galileo command (e.g., AV/LON-NYC/15DEC)" autocomplete="off" aria-label="Command input">
+          </div>
+        </div>
+
+        <div class="quick-commands" role="group" aria-label="Quick command buttons">
+          <button class="quick-btn" data-cmd="HELP">HELP</button>
+          <button class="quick-btn" data-cmd="AV/LON-NYC/15DEC">AV/LON-NYC/15DEC</button>
+          <button class="quick-btn" data-cmd="FQ/LON-NYC">FQ/LON-NYC</button>
+          <button class="quick-btn" data-cmd="NM/SMITH/JOHN MR">NM/SMITH/JOHN MR</button>
+          <button class="quick-btn" data-cmd="SS/1/Y">SS/1/Y</button>
+          <button class="quick-btn" data-cmd="FP">FP</button>
+          <button class="quick-btn" data-cmd="TKT/ET">TKT/ET</button>
+          <button class="quick-btn" data-cmd="*R">*R</button>
+          <button class="quick-btn" data-cmd="QN/0">QN/0</button>
+          <button class="quick-btn" data-cmd="HA/LON/15DEC/3">HA/LON/15DEC/3</button>
+          <button class="quick-btn" data-cmd="CA/LON/15DEC-1000/18DEC-1000">CA/LON/15DEC-1000/18DEC-1000</button>
+          <button class="quick-btn" data-cmd="SI/TRAIN001/PASS123">SI/TRAIN001/PASS123</button>
+        </div>
+
+        <h2>Guided Demo Scenarios</h2>
+        <p>Click "Run Demo" to watch complete booking workflows execute step-by-step in the terminal.</p>
+        <div class="demo-grid" role="list">
+          <article class="demo-card" role="listitem">
+            <div class="demo-title">✈ Round-Trip Booking</div>
+            <div class="demo-desc">LHR → JFK return, Business Class, British Airways</div>
+            <button class="run-demo-btn" data-scenario="roundtrip">Run Demo</button>
+          </article>
+          <article class="demo-card" role="listitem">
+            <div class="demo-title">🌍 Multi-City Itinerary</div>
+            <div class="demo-desc">LHR → DXB → SIN → LHR (Emirates)</div>
+            <button class="run-demo-btn" data-scenario="multicity">Run Demo</button>
+          </article>
+          <article class="demo-card" role="listitem">
+            <div class="demo-title">👨‍👩‍👧‍👦 Family Booking</div>
+            <div class="demo-desc">2 Adults + 1 Child + 1 Infant</div>
+            <button class="run-demo-btn" data-scenario="family">Run Demo</button>
+          </article>
+          <article class="demo-card" role="listitem">
+            <div class="demo-title">📦 Flight+Hotel+Car Package</div>
+            <div class="demo-desc">Complete package booking</div>
+            <button class="run-demo-btn" data-scenario="package">Run Demo</button>
+          </article>
+          <article class="demo-card" role="listitem">
+            <div class="demo-title">🔄 Schedule Change Handling</div>
+            <div class="demo-desc">Rebooking workflow for schedule changes</div>
+            <button class="run-demo-btn" data-scenario="schedule">Run Demo</button>
+          </article>
+        </div>
+
+        <details class="accordion">
+          <summary class="accordion-header">
+            📋 Command Reference (Click to Expand)
+            <span class="accordion-icon">▼</span>
+          </summary>
+          <div class="accordion-content">
+            <div class="ref-category">
+              <h4>Availability</h4>
+              <code>AV/DEP-ARR/DATE</code>
+              <code>AV/.../A-AL</code>
+              <code>AV/.../C-CLASS</code>
+              <code>AV/.../T-TIME</code>
+              <code>TI/DEP-ARR/DATE</code>
+            </div>
+            <div class="ref-category">
+              <h4>Fares</h4>
+              <code>FQ/DEP-ARR</code>
+              <code>FD</code>
+              <code>FR/LINE</code>
+              <code>FP</code>
+              <code>FC/ITIN</code>
+            </div>
+            <div class="ref-category">
+              <h4>PNR</h4>
+              <code>NM/NAME</code>
+              <code>AP/PHONE</code>
+              <code>TK/TL-DATE/TIME</code>
+              <code>RF/NAME</code>
+              <code>SS/LINE/CLASS</code>
+              <code>ET</code>
+              <code>*R</code>
+            </div>
+            <div class="ref-category">
+              <h4>Ticketing</h4>
+              <code>TKT/ET</code>
+              <code>TVT/TKT</code>
+              <code>TRF/TKT</code>
+              <code>TXE/TKT</code>
+            </div>
+            <div class="ref-category">
+              <h4>Queue</h4>
+              <code>QT</code>
+              <code>QN/Q</code>
+              <code>QE/Q</code>
+              <code>QR</code>
+              <code>QL</code>
+            </div>
+            <div class="ref-category">
+              <h4>Hotel/Car</h4>
+              <code>HA/CITY/DATE/NTS</code>
+              <code>HS/LINE/TYP/RAT</code>
+              <code>CA/LOC/DT/DT</code>
+              <code>CS/LINE/TYP/RAT</code>
+            </div>
+          </div>
+        </details>
+      </section>
+
+      <!-- Sign-In / Sign-Out -->
+      <section class="content-section" id="signin" aria-labelledby="signin-heading">
+        <h2 id="signin-heading">2. Sign-In / Sign-Out & Security</h2>
+
+        <h3 id="signin-basic">Basic Sign-In Commands</h3>
+
+        <div class="command-block">
+          <div class="cmd">SI/AGENTID/PASSWORD</div>
+          <div class="desc">Basic sign-in</div>
+        </div>
+        <div class="example-block">
+          <div class="ex-label">Example:</div>
+          <code>SI/JOHN123/PASS456</code>
+        </div>
+
+        <div class="command-block">
+          <div class="cmd">SI/AGENTID/PASSWORD/PCC</div>
+          <div class="desc">Sign-in with Pseudo City Code</div>
+        </div>
+        <div class="example-block">
+          <div class="ex-label">Example:</div>
+          <code>SI/JOHN123/PASS456/ABC123</code>
+        </div>
+
+        <div class="command-block">
+          <div class="cmd">SI/AGENTID/PASSWORD/DUTY</div>
+          <div class="desc">Sign-in with duty code (e.g., SUP for supervisor)</div>
+        </div>
+        <div class="example-block">
+          <div class="ex-label">Example:</div>
+          <code>SI/JOHN123/PASS456/SUP</code>
+        </div>
+
+        <div class="command-block">
+          <div class="cmd">SO</div>
+          <div class="desc">Sign out current agent</div>
+        </div>
+        <div class="command-block">
+          <div class="cmd">SO/AGENTID</div>
+          <div class="desc">Sign out specific agent</div>
+        </div>
+        <div class="example-block">
+          <div class="ex-label">Example:</div>
+          <code>SO/JOHN123</code>
+        </div>
+
+        <h3 id="signin-mgmt">Security & Agent Management</h3>
+
+        <table>
+          <thead>
+            <tr><th>Command</th><th>Description</th><th>Example</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><code>SI/ID/OLD/NEW</code></td><td>Change password</td><td><code>SI/JOHN123/PASS456/NEWPASS789</code></td></tr>
+            <tr><td><code>*A</code></td><td>Display current agent info</td><td>—</td></tr>
+            <tr><td><code>*A/AGENTID</code></td><td>Display specific agent info</td><td><code>*A/JOHN123</code></td></tr>
+            <tr><td><code>*S</code></td><td>Display all signed-in agents</td><td>—</td></tr>
+            <tr><td><code>*S/PCC</code></td><td>Display agents in specific PCC</td><td><code>*S/ABC123</code></td></tr>
+            <tr><td><code>LT</code></td><td>Lock terminal (requires password to unlock)</td><td>—</td></tr>
+            <tr><td><code>UT</code></td><td>Unlock terminal</td><td>—</td></tr>
+          </tbody>
+        </table>
+
+        <div class="note-block warning">
+          <strong>Best Practice:</strong> Always lock your terminal (LT) when stepping away. Use unique, strong passwords and change them regularly per your agency policy.
+        </div>
+      </section>
+
+      <!-- Basic Navigation -->
+      <section class="content-section" id="navigation" aria-labelledby="nav-heading">
+        <h2 id="nav-heading">3. Basic Navigation & Display Commands</h2>
+
+        <h3 id="nav-help">Help System</h3>
+        <table>
+          <thead><tr><th>Command</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>HELP</code></td><td>Main help menu</td></tr>
+            <tr><td><code>HELP TOPIC</code></td><td>Help on specific topic</td></tr>
+            <tr><td><code>HELP AVAILABILITY</code></td><td>Availability help</td></tr>
+            <tr><td><code>HELP PNR</code></td><td>PNR help</td></tr>
+            <tr><td><code>HELP FARE</code></td><td>Fare help</td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="nav-sys">System Information</h3>
+        <table>
+          <thead><tr><th>Command</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>*V</code></td><td>System version</td></tr>
+            <tr><td><code>*T</code></td><td>Current time and date</td></tr>
+            <tr><td><code>*C</code></td><td>Currency exchange rates</td></tr>
+            <tr><td><code>*C/USD/EUR</code></td><td>Specific currency conversion</td></tr>
+            <tr><td><code>*G</code></td><td>GMT offset</td></tr>
+            <tr><td><code>CL</code></td><td>Clear screen</td></tr>
+          </tbody>
+        </table>
+
+        <div class="note-block">
+          <strong>Tip:</strong> Use <code>HELP [topic]</code> frequently when learning. The built-in help system is comprehensive and context-aware.
+        </div>
+      </section>
+
+      <!-- Airline & Airport Codes -->
+      <section class="content-section" id="codes" aria-labelledby="codes-heading">
+        <h2 id="codes-heading">4. Airline & Airport Codes</h2>
+
+        <h3>Airline Codes</h3>
+        <table>
+          <thead><tr><th>Command</th><th>Description</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><code>DN/AIRLINE CODE</code></td><td>Decode airline code</td><td><code>DN/BA → British Airways</code></td></tr>
+            <tr><td><code>EN/AIRLINE NAME</code></td><td>Encode airline name to code</td><td><code>EM/AMERICAN → AA</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Airport / City Codes</h3>
+        <table>
+          <thead><tr><th>Command</th><th>Description</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td><code>DN/CITY CODE</code></td><td>Decode city/airport code</td><td><code>DN/LON → London (all airports)</code></td></tr>
+            <tr><td><code>DN/AIRPORT CODE</code></td><td>Decode specific airport</td><td><code>DN/LHR → London Heathrow</code></td></tr>
+            <tr><td><code>EN/CITY NAME</code></td><td>Encode city name to code</td><td><code>EM/NEW YORK → NYC</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3>Common Airline Codes Reference</h3>
+        <table>
+          <thead><tr><th>Code</th><th>Airline</th><th>Code</th><th>Airline</th></tr></thead>
+          <tbody>
+            <tr><td>AA</td><td>American Airlines</td><td>BA</td><td>British Airways</td></tr>
+            <tr><td>AF</td><td>Air France</td><td>CA</td><td>Air China</td></tr>
+            <tr><td>AY</td><td>Finnair</td><td>CZ</td><td>China Southern</td></tr>
+            <tr><td>DL</td><td>Delta Air Lines</td><td>EK</td><td>Emirates</td></tr>
+            <tr><td>EY</td><td>Etihad Airways</td><td>GA</td><td>Garuda Indonesia</td></tr>
+            <tr><td>IB</td><td>Iberia</td><td>JL</td><td>Japan Airlines</td></tr>
+            <tr><td>KE</td><td>Korean Air</td><td>KL</td><td>KLM Royal Dutch</td></tr>
+            <tr><td>LH</td><td>Lufthansa</td><td>MH</td><td>Malaysia Airlines</td></tr>
+            <tr><td>NH</td><td>ANA</td><td>QF</td><td>Qantas</td></tr>
+            <tr><td>QR</td><td>Qatar Airways</td><td>SQ</td><td>Singapore Airlines</td></tr>
+            <tr><td>TG</td><td>Thai Airways</td><td>TK</td><td>Turkish Airlines</td></tr>
+            <tr><td>UA</td><td>United Airlines</td><td>VS</td><td>Virgin Atlantic</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Aircraft & Equipment Codes</h3>
+        <div class="command-block">
+          <div class="cmd">DN/EQUIP CODE</div>
+          <div class="desc">Decode equipment code</div>
+        </div>
+        <div class="example-block">
+          <div class="ex-label">Example:</div>
+          <code>DN/77W → Boeing 777-300ER</code>
+        </div>
+      </section>
+
+      <!-- Availability -->
+      <section class="content-section" id="availability" aria-labelledby="avail-heading">
+        <h2 id="avail-heading">5. Availability & Schedule Display</h2>
+
+        <h3 id="avail-basic">Basic Availability Commands</h3>
+
+        <div class="command-block">
+          <div class="cmd">AV/DEP-ARR/DATE</div>
+          <div class="desc">Standard availability</div>
+        </div>
+        <div class="example-block">
+          <div class="ex-label">Examples:</div>
+          <code>AV/LON-NYC/15DEC</code><br>
+          <code>AV/LHR-JFK/15DEC</code>
+        </div>
+
+        <div class="command-block">
+          <div class="cmd">AV/DEP-ARR/DATE/A-AL</div>
+          <div class="desc">With airline preference</div>
+        </div>
+        <div class="example-block">
+          <div class="ex-label">Examples:</div>
+          <code>AV/LON-NYC/15DEC/A-BA</code><br>
+          <code>AV/LHR-JFK/15DEC/A-BA,VS</code>
+        </div>
+
+        <div class="command-block">
+          <div class="cmd">AV/DEP-ARR/DATE/T-TIME</div>
+          <div class="desc">With time preference</div>
+        </div>
+        <div class="example-block">
+          <div class="ex-label">Examples:</div>
+          <code>AV/LON-NYC/15DEC/T-1000</code><br>
+          <code>AV/LHR-JFK/15DEC/T-1400-1800</code>
+        </div>
+
+        <div class="command-block">
+          <div class="cmd">AV/DEP-ARR/DATE/C-CLASS</div>
+          <div class="desc">With cabin class: C-F (First), C-C (Business), C-Y (Economy), C-W (Premium Eco)</div>
+        </div>
+        <div class="example-block">
+          <div class="ex-label">Examples:</div>
+          <code>AV/LON-NYC/15DEC/C-F</code> (First)<br>
+          <code>AV/LON-NYC/15DEC/C-C</code> (Business)<br>
+          <code>AV/LON-NYC/15DEC/C-Y</code> (Economy)<br>
+          <code>AV/LON-NYC/15DEC/C-W</code> (Premium Economy)
+        </div>
+
+        <h3 id="avail-adv">Advanced Availability Options</h3>
+        <table>
+          <thead><tr><th>Feature</th><th>Command</th></tr></thead>
+          <tbody>
+            <tr><td>Combined Options</td><td><code>AV/LON-NYC/15DEC/A-BA,VS/T-1000-1400/C-C</code></td></tr>
+            <tr><td>Direct Flights Only</td><td><code>AV/LON-NYC/15DEC/D</code></td></tr>
+            <tr><td>Specific Flight Number</td><td><code>AV/LON-NYC/15DEC/F-BA178</code></td></tr>
+            <tr><td>Exclude Airlines</td><td><code>AV/LON-NYC/15DEC/X-BA,VS</code></td></tr>
+            <tr><td>Connection Points (Via)</td><td><code>AV/LON-NYC/15DEC/V-LHR</code></td></tr>
+            <tr><td>Max Connections</td><td><code>AV/LON-NYC/15DEC/M-1</code></td></tr>
+            <tr><td>Return Availability</td><td><code>AV/LON-NYC/15DEC/RET-22DEC</code></td></tr>
+            <tr><td>Return with Options</td><td><code>AV/LHR-JFK/15DEC/RET-22DEC/A-BA/C-C</code></td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="avail-sched">Schedule Display (Timetable)</h3>
+        <table>
+          <thead><tr><th>Command</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>TI/DEP-ARR/DATE</code></td><td>Timetable for city pair (e.g., <code>TI/LON-NYC/15DEC</code>)</td></tr>
+            <tr><td><code>TI/DEP-ARR/DATE/A-AL</code></td><td>Timetable with airline filter (e.g., <code>TI/LHR-JFK/15DEC/A-BA</code>)</td></tr>
+            <tr><td><code>FD/FLIGHT/DATE</code></td><td>Flight details — equipment, times, days, meals (e.g., <code>FD/BA178/15DEC</code>)</td></tr>
+            <tr><td><code>MC/ARR-DEP/AIRPORT</code></td><td>Minimum connect time (e.g., <code>MC/LHR/JFK/LHR</code>)</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Availability Scrolling</h3>
+        <table>
+          <thead><tr><th>Command</th><th>Action</th></tr></thead>
+          <tbody>
+            <tr><td><code>MD</code></td><td>Move down</td></tr>
+            <tr><td><code>MU</code></td><td>Move up</td></tr>
+            <tr><td><code>MT</code></td><td>Move to top</td></tr>
+            <tr><td><code>MB</code></td><td>Move to bottom</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Fares -->
+      <section class="content-section" id="fares" aria-labelledby="fares-heading">
+        <h2 id="fares-heading">6. Fare Display & Pricing</h2>
+
+        <h3 id="fares-basic">Basic Fare Display Commands</h3>
+        <table>
+          <thead><tr><th>Command</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>FD</code></td><td>Fare display for selected line in current availability</td></tr>
+            <tr><td><code>FD/LINE</code></td><td>Fare display for specific line number (e.g., <code>FD/3</code>)</td></tr>
+            <tr><td><code>FQ/DEP-ARR</code></td><td>Fare quote by city pair (e.g., <code>FQ/LON-NYC</code>, <code>FQ/LHR-JFK</code>)</td></tr>
+            <tr><td><code>FQ/DEP-ARR/DATE</code></td><td>Fare quote with date (e.g., <code>FQ/LON-NYC/15DEC</code>)</td></tr>
+            <tr><td><code>FQ/DEP-ARR/A-AL</code></td><td>Fare quote with airline (e.g., <code>FQ/LON-NYC/A-BA</code>)</td></tr>
+            <tr><td><code>FQ/DEP-ARR/C-CLASS</code></td><td>Fare quote with cabin: C-F, C-C, C-Y, C-W</td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="fares-adv">Advanced Fare Commands</h3>
+        <table>
+          <thead><tr><th>Command</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>FR/LINE</code></td><td>Fare rules for fare display line</td></tr>
+            <tr><td><code>FR/FARE BASIS</code></td><td>Fare rules for specific fare basis (e.g., <code>FR/YRTEE</code>)</td></tr>
+            <tr><td><code>FC/ITINERARY</code></td><td>Fare calculation for itinerary (e.g., <code>FC/LON-NYC-LON/15DEC-22DEC</code>)</td></tr>
+            <tr><td><code>FP</code></td><td>Price PNR — auto price all passengers</td></tr>
+            <tr><td><code>FP/P1</code></td><td>Price specific passenger</td></tr>
+            <tr><td><code>FP/P1/INF</code></td><td>Price for infant</td></tr>
+            <tr><td><code>FP/P1/CHD</code></td><td>Price for child</td></tr>
+            <tr><td><code>FP/P1/ADT</code></td><td>Price for adult (default)</td></tr>
+            <tr><td><code>FP/R,U</code></td><td>Reprice with new fare</td></tr>
+            <tr><td><code>FQ/.../C-USD</code></td><td>Display fares in USD</td></tr>
+            <tr><td><code>FC/.../C-EUR</code></td><td>Calculate in EUR</td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="fares-codes">Common Fare Basis Codes</h3>
+        <table>
+          <thead><tr><th>Code</th><th>Meaning</th><th>Code</th><th>Meaning</th></tr></thead>
+          <tbody>
+            <tr><td>Y</td><td>Full Fare Economy</td><td>F</td><td>Full Fare First Class</td></tr>
+            <tr><td>B, M, H</td><td>Discounted Economy</td><td>A, P</td><td>Discounted First Class</td></tr>
+            <tr><td>Q, K, L</td><td>Deep Discount Economy</td><td>C, D</td><td>Full Fare Business Class</td></tr>
+            <tr><td>V, T</td><td>Lowest Economy</td><td>J, Z</td><td>Discounted Business Class</td></tr>
+            <tr><td>W, E, G</td><td>Premium Economy</td><td>OW</td><td>One Way Fare Type</td></tr>
+            <tr><td>RT</td><td>Round Trip</td><td>CT</td><td>Circle Trip</td></tr>
+            <tr><td>NR</td><td>Non-Refundable</td><td>NCC</td><td>No Changes Permitted</td></tr>
+            <tr><td>AP</td><td>Advance Purchase Required</td><td>MIN/MAX</td><td>Min/Max Stay Required</td></tr>
+          </tbody>
+        </table>
+
+        <div class="note-block">
+          <strong>Pro Tip:</strong> Always check fare rules (<code>FR</code>) before quoting to clients. Rules dictate refundability, change fees, advance purchase, and stay requirements.
+        </div>
+      </section>
+
+      <!-- PNR Management -->
+      <section class="content-section" id="pnr" aria-labelledby="pnr-heading">
+        <h2 id="pnr-heading">7. PNR Creation & Management</h2>
+        <p>Every PNR must contain these <strong>5 mandatory elements</strong> before End Transaction (ET):</p>
+
+        <h3 id="pnr-elements">The 5 Mandatory PNR Elements</h3>
+
+        <h4>1. Phone Field (AP)</h4>
+        <div class="command-block"><div class="cmd">AP/AGENCY PHONE</div><div class="desc">Agency phone number</div></div>
+        <div class="example-block"><div class="ex-label">Example:</div><code>AP/LON1234567</code></div>
+        <div class="command-block"><div class="cmd">AP/AGENCY PHONE/ADDITIONAL</div><div class="desc">With additional contact (fax, etc.)</div></div>
+        <div class="example-block"><div class="ex-label">Example:</div><code>AP/LON1234567/FAX9876543</code></div>
+
+        <h4>2. Name Field (NM)</h4>
+        <div class="command-block"><div class="cmd">NM/PASSENGER NAME</div><div class="desc">Single passenger</div></div>
+        <div class="example-block"><div class="ex-label">Example:</div><code>NM/SMITH/JOHN MR</code></div>
+        <div class="command-block"><div class="cmd">NM/1NAME1 2NAME2</div><div class="desc">Multiple passengers with element numbers</div></div>
+        <div class="example-block"><div class="ex-label">Example:</div><code>NM/1SMITH/JOHN MR 2SMITH/JANE MRS</code></div>
+        <div class="command-block"><div class="cmd">NM/1NAME/CHD</div><div class="desc">Child passenger</div></div>
+        <div class="example-block"><div class="ex-label">Example:</div><code>NM/1SMITH/JOHN MR/CHD</code></div>
+        <div class="command-block"><div class="cmd">NM/1ADULT/INF/INFANT/DOB</div><div class="desc">Infant with date of birth</div></div>
+        <div class="example-block"><div class="ex-label">Example:</div><code>NM/1SMITH/JOHN MR/INF/SMITH/EMMA MISS/15JAN20</code></div>
+
+        <h4>3. Itinerary — Sell from Availability (SS)</h4>
+        <div class="command-block"><div class="cmd">SS/LINE/CLASS</div><div class="desc">Sell segment from availability line</div></div>
+        <div class="example-block"><div class="ex-label">Examples:</div><code>SS/1/Y</code> (Sell line 1, Economy)<br><code>SS/1,3/Y</code> (Sell lines 1 &amp; 3)<br><code>SS/1/C</code> (Sell line 1, Business)</div>
+
+        <h4>4. Ticketing Time Limit (TK)</h4>
+        <div class="command-block"><div class="cmd">TK/TL-DATE/TIME</div><div class="desc">Set ticketing deadline</div></div>
+        <div class="example-block"><div class="ex-label">Example:</div><code>TK/TL-15DEC/1700</code> (Ticket by Dec 15, 5PM)</div>
+        <div class="command-block"><div class="cmd">TK/OK</div><div class="desc">OK to ticket immediately</div></div>
+        <div class="command-block"><div class="cmd">TK/NO</div><div class="desc">No ticketing (waitlist)</div></div>
+
+        <h4>5. Received From (RF)</h4>
+        <div class="command-block"><div class="cmd">RF/CONTACT NAME</div><div class="desc">Contact name</div></div>
+        <div class="example-block"><div class="ex-label">Examples:</div><code>RF/JOHN SMITH</code><br><code>RF/ABC CORP TRAVEL DEPT</code></div>
+
+        <h3>End Transaction Commands</h3>
+        <table>
+          <thead><tr><th>Command</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>ET</code></td><td>End transaction — saves PNR</td></tr>
+            <tr><td><code>ETR</code></td><td>End transaction and retrieve</td></tr>
+            <tr><td><code>ER</code></td><td>End transaction and redisplay</td></tr>
+            <tr><td><code>ET/SEG</code></td><td>End transaction and send to queue</td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="pnr-retrieve">PNR Retrieval & Display</h3>
+        <table>
+          <thead><tr><th>Command</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>RT/RECORD LOCATOR</code></td><td>Retrieve by record locator (e.g., <code>RT/ABC123</code>)</td></tr>
+            <tr><td><code>RT/NAME</code></td><td>Retrieve by name (e.g., <code>RT/SMITH/JOHN</code>)</td></tr>
+            <tr><td><code>*R</code></td><td>Retrieve last PNR worked on</td></tr>
+            <tr><td><code>*R/ITIN</code></td><td>Display itinerary only</td></tr>
+            <tr><td><code>*R/FARE</code></td><td>Display fare only</td></tr>
+            <tr><td><code>*R/RMK</code></td><td>Display remarks only</td></tr>
+            <tr><td><code>*R/SSR</code></td><td>Display special services only</td></tr>
+            <tr><td><code>*R/TKT</code></td><td>Display ticket info only</td></tr>
+            <tr><td><code>*H</code></td><td>PNR history</td></tr>
+            <tr><td><code>*H/LINE</code></td><td>Specific history line</td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="pnr-modify">PNR Modification Commands</h3>
+        <table>
+          <thead><tr><th>Command</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>NM/1NEW/OLD</code></td><td>Change name element 1 (e.g., <code>NM/1SMITH/JOHN MR/JONES/JOHN MR</code>)</td></tr>
+            <tr><td><code>NM/3NEW/PAX</code></td><td>Add new passenger as element 3</td></tr>
+            <tr><td><code>NM/X/1</code></td><td>Delete name element 1</td></tr>
+            <tr><td><code>XE/LINE</code></td><td>Cancel segment (e.g., <code>XE/2</code>, <code>XE/2,4</code>)</td></tr>
+            <tr><td><code>SS/LINE/CLASS</code></td><td>Add new segment from availability</td></tr>
+            <tr><td><code>AP/NEWPHONE</code></td><td>Replace phone number</td></tr>
+            <tr><td><code>RF/NEWCONTACT</code></td><td>Replace received from</td></tr>
+            <tr><td><code>TK/TL-NEWDATE/TIME</code></td><td>Update ticketing time limit</td></tr>
+            <tr><td><code>TK/OK / TK/NO</code></td><td>Set ticketing OK or NO</td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="pnr-ssr">Special Service Requests (SSR)</h3>
+        <div class="command-block">
+          <div class="cmd">SR/CODE-FREE TEXT/PAX</div>
+          <div class="desc">Add SSR — Format: SR/CODE-DETAILS/PAX</div>
+        </div>
+
+        <h4>Common SSR Codes</h4>
+        <table>
+          <thead><tr><th>Code</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td>MEAL</td><td>Meal requests: VGML (Vegan), DBML (Diabetic), KSML (Kosher), MOML (Muslim), etc.</td></tr>
+            <tr><td>SEAT</td><td>Seat requests</td></tr>
+            <tr><td>WCHR/WCHS/WCHC</td><td>Wheelchair: Ramp / Steps / Cabin</td></tr>
+            <tr><td>PETC</td><td>Pet in cabin</td></tr>
+            <tr><td>MAAS</td><td>Meet and assist</td></tr>
+            <tr><td>FQTV</td><td>Frequent flyer number</td></tr>
+            <tr><td>DOCS</td><td>Passport/APIS data</td></tr>
+          </tbody>
+        </table>
+
+        <h4>SSR Examples</h4>
+        <div class="example-block"><div class="ex-label">Examples:</div>
+          <code>SR/MEAL-VGML/P1</code> — Vegan meal for passenger 1<br>
+          <code>SR/SEAT-12A/P2</code> — Seat 12A for passenger 2<br>
+          <code>SR/FQTV-BA-123456789/P1</code> — BA frequent flyer number<br>
+          <code>SR/DOCS-P-P-123456789-GBR-15JAN80-M-15JAN30/P1</code> — Passport data</div>
+
+        <div class="command-block"><div class="cmd">XE/LINE</div><div class="desc">Delete SSR (use SSR line number from *R)</div></div>
+
+        <h4>Remarks</h4>
+        <table>
+          <thead><tr><th>Command</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>RM/TEXT</code></td><td>General remark (e.g., <code>RM/CORPORATE FARE - NON REFUNDABLE</code>)</td></tr>
+            <tr><td><code>RC/TEXT</code></td><td>Confidential remark — agent eyes only</td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="pnr-ff">Frequent Flyer, APIS &amp; Seat Maps</h3>
+        <table>
+          <thead><tr><th>Command</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>SR/FQTV-AL-NUM/PAX</code></td><td>Add frequent flyer (e.g., <code>SR/FQTV-BA-123456789/P1</code>)</td></tr>
+            <tr><td><code>SR/DOCS-P-P-NUM-NAT-DOB-GEN-EXP/PAX</code></td><td>APIS/Secure Flight data</td></tr>
+            <tr><td><code>SM/SEG</code></td><td>Seat map for segment (e.g., <code>SM/1</code>)</td></tr>
+            <tr><td><code>SM/SEG/PAX</code></td><td>Seat map for specific passenger (e.g., <code>SM/1/P1</code>)</td></tr>
+            <tr><td><code>SS/SEAT/SEG/PAX</code></td><td>Select seat (e.g., <code>SS/12A/1/P1</code>)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Ticketing -->
+      <section class="content-section" id="ticketing" aria-labelledby="ticketing-heading">
+        <h2 id="ticketing-heading">8. Ticketing &amp; Issuance</h2>
+
+        <h3 id="tkt-workflow">Ticketing Workflow (4 Steps)</h3>
+        <ol>
+          <li><strong>Price the PNR:</strong> <code>FP</code> (auto) | <code>FP/P1</code> (specific) | <code>FP/P1/INF</code> | <code>FP/P1/CHD</code> | <code>FP/R,U</code> (reprice)</li>
+          <li><strong>Check Fare Rules:</strong> <code>FR/LINE</code> (rules for priced fare)</li>
+          <li><strong>Set Ticketing Time Limit:</strong> <code>TK/TL-DATE/TIME</code> | <code>TK/OK</code> (immediate)</li>
+          <li><strong>Issue Ticket:</strong> <code>TKT/ET</code> (e-ticket) | <code>TKT</code> (paper — legacy)</li>
+        </ol>
+
+        <h3 id="tkt-commands">Ticket Issuance Commands</h3>
+        <table>
+          <thead><tr><th>Command</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>TKT/ET</code></td><td>Issue e-ticket for all passengers</td></tr>
+            <tr><td><code>TKT/ET/P1</code></td><td>Issue e-ticket for passenger 1</td></tr>
+            <tr><td><code>TKT/ET/P1,P2</code></td><td>Issue for multiple passengers</td></tr>
+            <tr><td><code>TKT/ET/F-FARE</code></td><td>Override fare amount</td></tr>
+            <tr><td><code>TKT/ET/C-CURRENCY</code></td><td>Override currency</td></tr>
+            <tr><td><code>TKT/ET/T-TOURCODE</code></td><td>Add tour code</td></tr>
+            <tr><td><code>TKT/ET/FOP-CASH</code></td><td>Form of payment: Cash</td></tr>
+            <tr><td><code>TKT/ET/FOP-CC</code></td><td>Form of payment: Credit Card</td></tr>
+            <tr><td><code>TKT/ET/FOP-CHK</code></td><td>Form of payment: Check</td></tr>
+            <tr><td><code>TKT/ET/FOP-CC/CA-1234567890123456</code></td><td>Credit card with number</td></tr>
+            <tr><td><code>*T</code></td><td>Display tickets in current PNR</td></tr>
+            <tr><td><code>*T/TKTNUM</code></td><td>Display specific ticket</td></tr>
+            <tr><td><code>TWD/TKTNUM</code></td><td>Ticket display with full details</td></tr>
+          </tbody>
+        </table>
+
+        <h3 id="tkt-void">Void, Refund, Exchange &amp; Reissue</h3>
+        <table>
+          <thead><tr><th>Command</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>TVT/TKTNUM</code></td><td>Void ticket (same day only)</td></tr>
+            <tr><td><code>TVT/TKTNUM/P1</code></td><td>Void specific passenger</td></tr>
+            <tr><td><code>TRF/TKTNUM</code></td><td>Refund ticket</td></tr>
+            <tr><td><code>TRF/TKTNUM/FULL</code></td><td>Full refund</td></tr>
+            <tr><td><code>TRF/TKTNUM/PART</code></td><td>Partial refund</td></tr>
+            <tr><td><code>TRD/TKTNUM</code></td><td>Display refund details</td></tr>
+            <tr><td><code>TXE/TKTNUM</code></td><td>Exchange ticket</td></tr>
+            <tr><td><code>TXE/TKTNUM/NEWITIN</code></td><td>Exchange with new itinerary</td></tr>
+            <tr><td><code>TKT/ET/EXCH</code></td><td>Reissue with exchange</td></tr>
+            <tr><td><code>TKT/ET/E-ENDORSEMENT</code></td><td>Add endorsement (e.g., <code>E-NONREF/NOCHG</code>)</td></tr>
+          </tbody>
+        </table>
+
+        <div class="note-block warning">
+          <strong>Important:</strong> Voids (<code>TVT</code>) only work same day. For later cancellations, use refund (<code>TRF</code>) or exchange (<code>TXE</code>). Always check fare rules first!
+        </div>
+      </section>
+
+      <!-- Queue Management -->
+      <section class="content-section" id="queues" aria-labelledby="queues-heading">
+        <h2 id="queues-heading">9. Queue Management</h2>
+
+        <h3>Queue Commands</h3>
+        <table>
+          <thead><tr><th>Command</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>QT</code></td><td>Queue count — all queues</td></tr>
+            <tr><td><code>QT/Q</code></td><td>Queue count for specific queue (e.g., <code>QT/0</code>, <code>QT/1</code>)</td></tr>
+            <tr><td><code>QN/Q</code></td><td>Next PNR in queue (e.g., <code>QN/0</code>, <code>QN/1</code>)</td></tr>
+            <tr><td><code>QN/Q/C</code></td><td>Next PNR in queue with category (e.g., <code>QN/1/C1</code>)</td></tr>
+            <tr><td><code>QE/Q</code></td><td>Queue current PNR (e.g., <code>QE/1</code>)</td></tr>
+            <tr><td><code>QE/Q/C</code></td><td>Queue with category (e.g., <code>QE/1/C2</code>)</td></tr>
+            <tr><td><code>QR</code></td><td>Remove current PNR from queue</td></tr>
+            <tr><td><code>QR/Q</code></td><td>Remove from specific queue</td></tr>
+            <tr><td><code>QL</code></td><td>List PNRs on current queue</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Standard Queue Structure</h3>
+        <table>
+          <thead><tr><th>Queue</th><th>Purpose</th><th>Queue</th><th>Purpose</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>General / Default</td><td>5</td><td>Hotel / Car / Other</td></tr>
+            <tr><td>1</td><td>Ticketing / Time Limits</td><td>6</td><td>Accounting / Billing</td></tr>
+            <tr><td>2</td><td>Schedule Changes</td><td>7</td><td>Management / Supervisor</td></tr>
+            <tr><td>3</td><td>Waitlist / Confirmations</td><td>8</td><td>Messages / Communication</td></tr>
+            <tr><td>4</td><td>Groups / Meetings</td><td>9</td><td>System / Admin</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Categories (within each queue)</h3>
+        <ul>
+          <li><strong>Cat 0:</strong> General</li>
+          <li><strong>Cat 1:</strong> Urgent / Today</li>
+          <li><strong>Cat 2:</strong> This Week</li>
+          <li><strong>Cat 3:</strong> Future / Follow-up</li>
+          <li><strong>Cat 4-9:</strong> Custom per agency</li>
+        </ul>
+
+        <div class="note-block">
+          <strong>Best Practice:</strong> Check queues first thing every morning! Queue 1 (ticketing) and Queue 2 (schedule changes) are typically highest priority.
+        </div>
+      </section>
+
+      <!-- Hotel & Car -->
+      <section class="content-section" id="hotel-car" aria-labelledby="hotel-car-heading">
+        <h2 id="hotel-car-heading">10. Hotel &amp; Car Rental Commands</h2>
+
+        <h3>Hotel Commands</h3>
+        <table>
+          <thead><tr><th>Command</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>HA/CITY/DATE/NIGHTS</code></td><td>Hotel availability (e.g., <code>HA/LON/15DEC/3</code>)</td></tr>
+            <tr><td><code>HA/CITY/DATE/NIGHTS/HOTEL</code></td><td>Specific hotel (e.g., <code>HA/LON/15DEC/3/HILTON</code>)</td></tr>
+            <tr><td><code>HD/LINE</code></td><td>Hotel details from availability list</td></tr>
+            <tr><td><code>HP/LINE</code></td><td>Hotel property details</td></tr>
+            <tr><td><code>HS/LINE/ROOMTYPE/RATE</code></td><td>Hotel sell (e.g., <code>HS/1/SGL/STD</code>, <code>HS/2/DBL/CORP</code>)</td></tr>
+            <tr><td><code>XH/LINE</code></td><td>Cancel hotel segment</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Car Rental Commands</h3>
+        <table>
+          <thead><tr><th>Command</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>CA/LOC/DT-TM/DT-TM</code></td><td>Car availability (e.g., <code>CA/LON/15DEC-1000/18DEC-1000</code>)</td></tr>
+            <tr><td><code>CA/LOC/DT-TM/DT-TM/VENDOR</code></td><td>Specific vendor (e.g., <code>CA/LHR/15DEC-1000/18DEC-1000/HERTZ</code>)</td></tr>
+            <tr><td><code>CD/LINE</code></td><td>Car details from availability</td></tr>
+            <tr><td><code>CP/LINE</code></td><td>Car property details</td></tr>
+            <tr><td><code>CS/LINE/CARTYPE/RATE</code></td><td>Car sell (e.g., <code>CS/1/ECAR/STD</code>, <code>CS/2/FCAR/CORP</code>)</td></tr>
+            <tr><td><code>XC/LINE</code></td><td>Cancel car segment</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Advanced Features -->
+      <section class="content-section" id="advanced" aria-labelledby="advanced-heading">
+        <h2 id="advanced-heading">11. Advanced Features &amp; Shortcuts</h2>
+
+        <h3>Function Keys (Classic Terminal)</h3>
+        <table>
+          <thead><tr><th>Key</th><th>Function</th><th>Key</th><th>Function</th></tr></thead>
+          <tbody>
+            <tr><td>F1</td><td>Help</td><td>F7</td><td>Sell (SS)</td></tr>
+            <tr><td>F2</td><td>Availability (AV)</td><td>F8</td><td>Price (FP)</td></tr>
+            <tr><td>F3</td><td>Schedule (TI)</td><td>F9</td><td>Ticket (TKT)</td></tr>
+            <tr><td>F4</td><td>Fare Quote (FQ)</td><td>F10</td><td>Queue (QN)</td></tr>
+            <tr><td>F5</td><td>Fare Display (FD)</td><td>F11</td><td>End Transaction (ET)</td></tr>
+            <tr><td>F6</td><td>PNR Retrieve (RT)</td><td>F12</td><td>Ignore / Clear</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Control Keys</h3>
+        <table>
+          <thead><tr><th>Key</th><th>Function</th></tr></thead>
+          <tbody>
+            <tr><td>Ctrl+R</td><td>Redisplay PNR (*R)</td></tr>
+            <tr><td>Ctrl+P</td><td>Print screen</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Advanced PNR Features</h3>
+        <table>
+          <thead><tr><th>Command</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>SP/PAX</code></td><td>Split passenger to new PNR (e.g., <code>SP/P2</code>)</td></tr>
+            <tr><td><code>SP/SEG</code></td><td>Split segment to new PNR (e.g., <code>SP/2</code>)</td></tr>
+            <tr><td><code>NG/GROUPNAME/NUM</code></td><td>New group PNR (e.g., <code>NG/ABC CORP/10</code>)</td></tr>
+            <tr><td><code>NL/NAME1,NAME2...</code></td><td>Name list (e.g., <code>NL/SMITH/JOHN,JONES/MARY,BROWN/TOM</code>)</td></tr>
+            <tr><td><code>RI/SEG/TEXT</code></td><td>Remark on itinerary segment (e.g., <code>RI/1/CONFIRMED WITH CLIENT</code>)</td></tr>
+            <tr><td><code>SK/SEG</code></td><td>Sell confirmed — waitlist to confirm</td></tr>
+            <tr><td><code>SC/SEG</code></td><td>Sell confirmed from waitlist</td></tr>
+          </tbody>
+        </table>
+
+        <h3>Miscellaneous Useful Commands</h3>
+        <table>
+          <thead><tr><th>Command</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><code>TZ/CITY</code></td><td>Time zone (e.g., <code>TZ/LON → GMT+0</code>, <code>TZ/NYC → GMT-5</code>)</td></tr>
+            <tr><td><code>MC/ARR-DEP/APT</code></td><td>Minimum connect time (e.g., <code>MC/LHR/JFK/LHR</code>)</td></tr>
+            <tr><td><code>BA/FLIGHT/DATE</code></td><td>Baggage allowance (e.g., <code>BA/BA178/15DEC</code>)</td></tr>
+            <tr><td><code>VI/NAT/DEST</code></td><td>Visa/entry requirements (e.g., <code>VI/IND/USA</code>)</td></tr>
+            <tr><td><code>HE/DEST</code></td><td>Health requirements</td></tr>
+            <tr><td><code>WE/CITY</code></td><td>Weather forecast</td></tr>
+            <tr><td><code>CA/EXPR</code></td><td>Calculator (e.g., <code>CA/100*1.2 → 120</code>)</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Practice Demos -->
+      <section class="content-section" id="demos" aria-labelledby="demos-heading">
+        <h2 id="demos-heading">12. Practice Exercises &amp; Demo Scenarios</h2>
+
+        <h3 id="demo-roundtrip">Demo 1: Complete Round-Trip Booking</h3>
+        <p><strong>Scenario:</strong> Book LHR → JFK round trip for John Smith. Depart: Dec 15 | Return: Dec 22. Cabin: Business Class | Airline: British Airways</p>
+        <pre><code>1. AV/LHR-JFK/15DEC/A-BA/C-C
+2. SS/1/C          (Select business class)
+3. AV/JFK-LHR/22DEC/A-BA/C-C
+4. SS/1/C          (Select return)
+5. NM/SMITH/JOHN MR
+6. AP/LON1234567
+7. TK/TL-10DEC/1700
+8. RF/JOHN SMITH
+9. ET              (End transaction)
+10. FP             (Price PNR)
+11. TKT/ET         (Issue e-ticket)</code></pre>
+
+        <h3 id="demo-multicity">Demo 2: Multi-City Itinerary</h3>
+        <p><strong>Scenario:</strong> LHR → DXB → SIN → LHR (Emirates, Business Class)</p>
+        <pre><code>1. AV/LHR-DXB/10JAN/A-EK/C-C
+2. SS/1/C
+3. AV/DXB-SIN/15JAN/A-EK/C-C
+4. SS/1/C
+5. AV/SIN-LHR/20JAN/A-EK/C-C
+6. SS/1/C
+7. Add name, phone, TK, RF, ET</code></pre>
+
+        <h3 id="demo-family">Demo 3: Family Booking (2 Adults + 1 Child + 1 Infant)</h3>
+        <pre><code>NM/1SMITH/JOHN MR
+2SMITH/JANE MRS
+3SMITH/TOM MST/CHD
+4SMITH/EMMA MISS/INF/15JAN20
+FP/P1/ADT
+FP/P2/ADT
+FP/P3/CHD
+FP/P4/INF</code></pre>
+
+        <h3 id="demo-package">Demo 4: Hotel + Car + Flight Package</h3>
+        <p><strong>Complete Package Booking:</strong></p>
+
+        <h4>FLIGHT:</h4>
+        <pre><code>AV/LON-NYC/15DEC/A-BA/C-Y
+SS/1/Y</code></pre>
+
+        <h4>HOTEL:</h4>
+        <pre><code>HA/NYC/15DEC/5
+HD/1              (Check details)
+HS/1/DBL/STD      (Double room)</code></pre>
+
+        <h4>CAR:</h4>
+        <pre><code>CA/JFK/15DEC-1000/20DEC-1000
+CS/1/FCAR/STD     (Full-size car)</code></pre>
+
+        <h4>PNR COMPLETION:</h4>
+        <pre><code>NM/PASSENGER NAMES
+AP/PHONE
+TK/TL-DATE/TIME
+RF/CONTACT
+ET                (Save all)
+FP                (Price all)
+TKT/ET            (Ticket flight only)</code></pre>
+
+        <h3 id="demo-schedule">Demo 5: Schedule Change &amp; Rebooking</h3>
+        <pre><code>1. Check queue 2 for schedule changes: QN/2
+2. Review changed segment: *R
+3. Check new schedule: TI/DEP-ARR/DATE
+4. If acceptable — confirm: SK/SEG
+5. If NOT acceptable — rebook:
+   XE/SEG              (Cancel changed segment)
+   AV/DEP-ARR/DATE     (New availability)
+   SS/LINE/CLASS       (Sell new)
+6. Reprice &amp; reissue:
+   FP                  (Reprice)
+   TKT/ET/EXCH         (Reissue ticket)
+7. Notify client &amp; queue for follow-up: QE/1/C1</code></pre>
+
+        <div class="note-block">
+          <strong>Practice Schedule:</strong><br>
+          <strong>Daily (30 min):</strong> Sign in/out, 5 availability searches, 3 PNR creates, queue management<br>
+          <strong>Weekly Challenges:</strong> Multi-city, family booking, package, schedule change, exchange/reissue<br>
+          <strong>8-Week Mastery:</strong> Wk 1-2: Basic PNR | Wk 3-4: Fares/Ticketing | Wk 5-6: Complex itineraries | Wk 7-8: Hotel/Car + Advanced
+        </div>
+      </section>
+
+      <!-- Quick Reference -->
+      <section class="content-section" id="quickref" aria-labelledby="quickref-heading">
+        <h2 id="quickref-heading">13. Quick Reference Card</h2>
+        <p style="color: var(--orange); font-weight: 500;">Print this section for your desk!</p>
+
+        <table>
+          <thead><tr><th>Category</th><th>Commands</th></tr></thead>
+          <tbody>
+            <tr><td>SIGN IN/OUT</td><td><code>SI/ID/PASS</code> | <code>SO</code></td></tr>
+            <tr><td>AVAILABILITY</td><td><code>AV/DEP-ARR/DATE</code> | <code>AV/.../A-AL/C-C</code></td></tr>
+            <tr><td>SELL</td><td><code>SS/LINE/CLASS</code></td></tr>
+            <tr><td>PNR CREATE</td><td><code>NM/NAME</code> | <code>AP/PHONE</code> | <code>TK/TL</code> | <code>RF/NAME</code> | <code>ET</code></td></tr>
+            <tr><td>PNR RETRIEVE</td><td><code>RT/RECLOC</code> | <code>RT/NAME</code> | <code>*R</code></td></tr>
+            <tr><td>PRICING</td><td><code>FP</code> | <code>FP/P1</code> | <code>FQ/DEP-ARR</code></td></tr>
+            <tr><td>TICKETING</td><td><code>TKT/ET</code> | <code>TKT/ET/P1</code></td></tr>
+            <tr><td>QUEUE</td><td><code>QT</code> | <code>QN/Q</code> | <code>QE/Q</code> | <code>QR</code></td></tr>
+            <tr><td>CODES</td><td><code>DN/CODE</code> | <code>EN/NAME</code></td></tr>
+            <tr><td>MODIFY PNR</td><td><code>XE/LINE</code> | <code>SS/...</code> | <code>NM/1NEW/OLD</code> | <code>AP/NEW</code> | <code>RF/NEW</code> | <code>TK/TL-NEWDATE</code></td></tr>
+            <tr><td>SSR</td><td><code>SR/CODE-TEXT/PAX</code> | <code>XE/LINE</code></td></tr>
+            <tr><td>SEAT MAP</td><td><code>SM/SEG</code> | <code>SS/SEAT/SEG/PAX</code></td></tr>
+            <tr><td>HOTEL</td><td><code>HA/CITY/DATE/NTS</code> | <code>HS/LINE/TYP/RAT</code></td></tr>
+            <tr><td>CAR</td><td><code>CA/LOC/DT-TM/DT-TM</code> | <code>CS/LINE/TYP/RAT</code></td></tr>
+            <tr><td>VOID/REFUND</td><td><code>TVT/TKT</code> | <code>TRF/TKT</code></td></tr>
+            <tr><td>HELP</td><td><code>HELP TOPIC</code> | <code>*V</code> | <code>*T</code> | <code>*C</code></td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <!-- Resources -->
+      <section class="content-section" id="resources" aria-labelledby="resources-heading">
+        <h2 id="resources-heading">14. Next Steps &amp; Resources</h2>
+
+        <h3>Official Resources</h3>
+        <ul>
+          <li><strong>Travelport Galileo Help System</strong> — Built-in <code>HELP</code> command in terminal</li>
+          <li><strong>Travelport Academy</strong> — Online training courses and certifications</li>
+          <li><strong>Galileo Reference Guides</strong> — Official PDF documentation</li>
+          <li><strong>Smartpoint User Guides</strong> — For web-based interface</li>
+        </ul>
+
+        <h3>Quick Reference</h3>
+        <ul>
+          <li>Bookmark this page for offline access (works as PWA)</li>
+          <li>Print the Quick Reference Card (Section 13) for your desk</li>
+          <li>Create your personal cheat sheet with frequently used commands</li>
+        </ul>
+
+        <h3>Community &amp; Support</h3>
+        <ul>
+          <li>Your agency trainer / supervisor</li>
+          <li>Experienced colleagues &amp; mentors</li>
+          <li>Travelport community forums</li>
+          <li>LinkedIn Galileo user groups</li>
+        </ul>
+
+        <div style="text-align: center; margin-top: 3rem; padding: 2rem; background: linear-gradient(135deg, var(--navy), var(--navy-dark)); border-radius: var(--radius-lg); color: var(--white);">
+          <h2 style="color: var(--white); margin-bottom: 0.5rem;">Happy Learning &amp; Successful Bookings!</h2>
+          <p style="color: var(--gray-300);">Galileo GDS Complete Reference Guide | Travel Agency Training Program</p>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <footer role="contentinfo">
+    <div class="footer-content">
+      <div class="footer-links">
+        <a href="#intro">Introduction</a>
+        <a href="#signin">Sign-In</a>
+        <a href="#availability">Availability</a>
+        <a href="#fares">Fares</a>
+        <a href="#pnr">PNR</a>
+        <a href="#ticketing">Ticketing</a>
+        <a href="#demos">Demos</a>
+        <a href="#quickref">Quick Ref</a>
+      </div>
+      <p style="font-size: 0.875rem;">Galileo GDS Complete Reference Guide — Built for Travel Agency Training</p>
+      <p style="font-size: 0.75rem; margin-top: 0.5rem;">Open source learning resource • Not affiliated with Travelport</p>
+    </div>
+  </footer>
+
+  <script>
+    // ============ Terminal Simulator ============
+    const terminalOutput = document.getElementById('terminal-output');
+    const terminalInput = document.getElementById('terminal-input');
+    const quickBtns = document.querySelectorAll('.quick-btn');
+    const demoBtns = document.querySelectorAll('.run-demo-btn');
+    let scenarioRunning = false;
+    let scenarioQueue = [];
+
+    // Simulated responses
+    const responses = {
+      'HELP': `Available command categories:
+AVAILABILITY  - Flight availability (AV, TI)
+FARES         - Fare display & pricing (FQ, FD, FR, FP, FC)
+PNR           - PNR management (NM, AP, TK, RF, SS, ET, *R, XE)
+TICKETING     - E-ticket issuance (TKT, TVT, TRF, TXE)
+QUEUE         - Queue management (QT, QN, QE, QR, QL)
+HOTEL         - Hotel booking (HA, HD, HP, HS, XH)
+CAR           - Car rental (CA, CD, CP, CS, XC)
+CODES         - Encode/decode (DN, EN, EM)
+SECURITY      - Sign in/out (SI, SO, LT, UT, *A, *S)
+SYSTEM        - Info commands (*V, *T, *C, *G, CL)
+HELP TOPIC    - Detailed help on any topic
+
+Type a command to see simulated response.`,
+
+      'AV/LON-NYC/15DEC': `FLIGHTS  15DEC  LON  NYC  *AVAILABILITY*
+1  BA178  LHR  JFK  1030  1330  77W  0  Y9 B9 M9 H9 Q9 K9
+2  AA100  LHR  JFK  1100  1400  772  0  Y7 B7 M7 H7 Q7
+3  VS003  LHR  JFK  1230  1530  A359  0  Y5 B5 M5 H5
+4  DL001  LHR  JFK  1400  1700  339  0  Y4 B4 M4 H4
+5  UA091  LHR  JFK  1530  1830  789  0  Y3 B3 M3 H3
+6  BA174  LHR  JFK  1700  2000  77W  0  Y2 B2 M2 H2`,
+
+      'AV/LHR-JFK/15DEC': `FLIGHTS  15DEC  LHR  JFK  *AVAILABILITY*
+1  BA178  LHR  JFK  1030  1330  77W  0  Y9 B9 M9 H9 Q9 K9
+2  AA100  LHR  JFK  1100  1400  772  0  Y7 B7 M7 H7 Q7
+3  VS003  LHR  JFK  1230  1530  A359  0  Y5 B5 M5 H5
+4  DL001  LHR  JFK  1400  1700  339  0  Y4 B4 M4 H4
+5  UA091  LHR  JFK  1530  1830  789  0  Y3 B3 M3 H3
+6  BA174  LHR  JFK  1700  2000  77W  0  Y2 B2 M2 H2`,
+
+      'FQ/LON-NYC': `FARE QUOTE  LON  NYC
+FARE BASIS  OW/RT  CURRENCY  AMOUNT  RULES
+Y           RT     GBP       845.00  NR/AP14
+B           RT     GBP       625.00  NR/AP21/MAX3M
+M           RT     GBP       545.00  NR/AP30/MAX1M
+H           RT     GBP       485.00  NR/AP45/MAX3W
+Q           RT     GBP       425.00  NR/AP60/MAX2W
+K           RT     GBP       375.00  NR/AP90/MAX1W`,
+
+      'FQ/LHR-JFK': `FARE QUOTE  LHR  JFK
+FARE BASIS  OW/RT  CURRENCY  AMOUNT  RULES
+Y           RT     USD       1250.00  NR/AP14
+B           RT     USD       950.00   NR/AP21/MAX3M
+M           RT     USD       825.00   NR/AP30/MAX1M`,
+
+      'FD': `FARE DISPLAY FOR SELECTED LINE
+LINE 1: BA178  LHR-JFK  15DEC
+FARE BASIS: Y
+CURRENCY: GBP
+AMOUNT: 845.00
+TAX: 125.00
+TOTAL: 970.00
+RULES: NR/AP14/MIN3D/MAX1Y
+CHANGES: PERMITTED WITH FEE
+REFUND: NON-REFUNDABLE`,
+
+      'NM/SMITH/JOHN MR': `NAME FIELD ADDED
+1.SMITH/JOHN MR`,
+
+      'AP/LON1234567': `PHONE FIELD ADDED
+AP LON1234567`,
+
+      'TK/TL-10DEC/1700': `TICKETING TIME LIMIT SET
+TL 10DEC 1700`,
+
+      'RF/JOHN SMITH': `RECEIVED FROM ADDED
+RF JOHN SMITH`,
+
+      'SS/1/Y': `SEGMENT SOLD
+1 BA178 Y 15DEC LHRJFK HK1  1030 1330  *1A/E*`,
+
+      'SS/1/C': `SEGMENT SOLD
+1 BA178 C 15DEC LHRJFK HK1  1030 1330  *1A/E*`,
+
+      'FP': `PNR PRICED SUCCESSFULLY
+1.SMITH/JOHN MR  ADT  GBP  970.00
+TOTAL: GBP  970.00`,
+
+      'TKT/ET': `E-TICKET ISSUED
+TKT  0123456789012  SMITH/JOHN MR
+BA178  Y  15DEC  LHRJFK  HK1
+FARE: GBP 970.00  TAX: GBP 125.00
+TOTAL: GBP 1095.00`,
+
+      '*R': `PNR RETRIEVED - RECLOC: ABC123
+1.SMITH/JOHN MR
+1 BA178 Y 15DEC LHRJFK HK1  1030 1330
+AP LON1234567
+TK TL 10DEC 1700
+RF JOHN SMITH
+FP GBP 970.00
+TK 0123456789012 ET`,
+
+      'QN/0': `QUEUE 0 - GENERAL
+COUNT: 3 PNRs
+1. RECLOC: XYZ789  NAME: BROWN/TOM
+2. RECLOC: DEF456  NAME: WILSON/JANE
+3. RECLOC: GHI123  NAME: DAVIS/MIKE`,
+
+      'HA/LON/15DEC/3': `HOTEL AVAILABILITY  LON  15DEC  3 NIGHTS
+1  HILTON LONDON  LHR  SGL  GBP 185.00  DBL  GBP 220.00
+2  MARRIOTT REGENTS  LON  SGL  GBP 210.00  DBL  GBP 250.00
+3  HOLIDAY INN  LHR  SGL  GBP 145.00  DBL  GBP 175.00
+4  PREMIER INN  LON  SGL  GBP 95.00  DBL  GBP 120.00`,
+
+      'CA/LON/15DEC-1000/18DEC-1000': `CAR AVAILABILITY  LON  15DEC-1000  18DEC-1000
+1  HERTZ  ECAR  GBP 45.00/DAY  CDW INCL
+2  AVIS  CCAR  GBP 55.00/DAY  CDW INCL
+3  ENTERPRISE  ICAR  GBP 65.00/DAY  CDW INCL
+4  SIXT  FCAR  GBP 75.00/DAY  CDW INCL`,
+
+      'SI/TRAIN001/PASS123': `SIGN-IN SUCCESSFUL
+AGENT: TRAIN001
+PCC: DEMO123
+DUTY: AGT
+TIME: 09:30 GMT`,
+
+      'DN/BA': `DECODE: BA = BRITISH AIRWAYS`,
+
+      'EM/AMERICAN': `ENCODE: AMERICAN = AA`,
+
+      'DN/LON': `DECODE: LON = LONDON (ALL AIRPORTS)
+LHR - HEATHROW
+LGW - GATWICK
+STN - STANSTED
+LTN - LUTON
+LCY - CITY`,
+
+      'FR/YRTEE': `FARE RULES FOR YRTEE
+CATEGORY: ECONOMY FULL FARE
+ADVANCE PURCHASE: 14 DAYS
+MINIMUM STAY: 3 DAYS / SUNDAY RULE
+MAXIMUM STAY: 1 YEAR
+CHANGES: PERMITTED - FEE GBP 50.00
+REFUND: NON-REFUNDABLE
+ENDORSEMENTS: NONREF/CHGFEE`,
+
+      'SR/MEAL-VGML/P1': `SSR ADDED
+SR MEAL-VGML/P1`,
+
+      'SM/1': `SEAT MAP  BA178  15DEC  LHR-JFK  77W
+BUSINESS (48 seats):  1A 1K 2A 2K 3A 3K 4A 4K 5A 5K 6A 6K 7A 7K 8A 8K
+PREMIUM ECO (40):   10A 10B 10C 10D 10E 10F 10G 10H 10J 10K
+ECONOMY (220):      11A 11B 11C 11D 11E 11F 11G 11H 11J 11K
+                    ... (available seats shown as numbers)`,
+
+      'ET': `END TRANSACTION COMPLETE
+PNR SAVED - RECLOC: ABC123`,
+
+      'SO': `SIGN OUT COMPLETE
+AGENT TRAIN001 SIGNED OUT`,
+
+      'CL': ``,
+    };
+
+    // Demo scenarios
+    const scenarios = {
+      'roundtrip': [
+        { cmd: 'AV/LHR-JFK/15DEC/A-BA/C-C', delay: 500 },
+        { cmd: 'SS/1/C', delay: 500 },
+        { cmd: 'AV/JFK-LHR/22DEC/A-BA/C-C', delay: 500 },
+        { cmd: 'SS/1/C', delay: 500 },
+        { cmd: 'NM/SMITH/JOHN MR', delay: 300 },
+        { cmd: 'AP/LON1234567', delay: 300 },
+        { cmd: 'TK/TL-10DEC/1700', delay: 300 },
+        { cmd: 'RF/JOHN SMITH', delay: 300 },
+        { cmd: 'ET', delay: 300 },
+        { cmd: 'FP', delay: 500 },
+        { cmd: 'TKT/ET', delay: 500 }
+      ],
+      'multicity': [
+        { cmd: 'AV/LHR-DXB/10JAN/A-EK/C-C', delay: 500 },
+        { cmd: 'SS/1/C', delay: 300 },
+        { cmd: 'AV/DXB-SIN/15JAN/A-EK/C-C', delay: 500 },
+        { cmd: 'SS/1/C', delay: 300 },
+        { cmd: 'AV/SIN-LHR/20JAN/A-EK/C-C', delay: 500 },
+        { cmd: 'SS/1/C', delay: 300 },
+        { cmd: 'NM/SMITH/JOHN MR', delay: 300 },
+        { cmd: 'AP/LON1234567', delay: 300 },
+        { cmd: 'TK/TL-05JAN/1700', delay: 300 },
+        { cmd: 'RF/JOHN SMITH', delay: 300 },
+        { cmd: 'ET', delay: 300 }
+      ],
+      'family': [
+        { cmd: 'NM/1SMITH/JOHN MR', delay: 300 },
+        { cmd: '2SMITH/JANE MRS', delay: 300 },
+        { cmd: '3SMITH/TOM MST/CHD', delay: 300 },
+        { cmd: '4SMITH/EMMA MISS/INF/15JAN20', delay: 300 },
+        { cmd: 'FP/P1/ADT', delay: 500 },
+        { cmd: 'FP/P2/ADT', delay: 500 },
+        { cmd: 'FP/P3/CHD', delay: 500 },
+        { cmd: 'FP/P4/INF', delay: 500 }
+      ],
+      'package': [
+        { cmd: 'AV/LON-NYC/15DEC/A-BA/C-Y', delay: 500 },
+        { cmd: 'SS/1/Y', delay: 300 },
+        { cmd: 'HA/NYC/15DEC/5', delay: 500 },
+        { cmd: 'HS/1/DBL/STD', delay: 300 },
+        { cmd: 'CA/JFK/15DEC-1000/20DEC-1000', delay: 500 },
+        { cmd: 'CS/1/FCAR/STD', delay: 300 },
+        { cmd: 'NM/SMITH/JOHN MR', delay: 300 },
+        { cmd: 'AP/LON1234567', delay: 300 },
+        { cmd: 'TK/TL-10DEC/1700', delay: 300 },
+        { cmd: 'RF/JOHN SMITH', delay: 300 },
+        { cmd: 'ET', delay: 300 },
+        { cmd: 'FP', delay: 500 },
+        { cmd: 'TKT/ET', delay: 500 }
+      ],
+      'schedule': [
+        { cmd: 'QN/2', delay: 500 },
+        { cmd: '*R', delay: 300 },
+        { cmd: 'TI/DEP-ARR/DATE', delay: 500 },
+        { cmd: 'SK/SEG', delay: 300 },
+        { cmd: 'XE/SEG', delay: 300 },
+        { cmd: 'AV/DEP-ARR/DATE', delay: 500 },
+        { cmd: 'SS/LINE/CLASS', delay: 300 },
+        { cmd: 'FP', delay: 500 },
+        { cmd: 'TKT/ET/EXCH', delay: 500 },
+        { cmd: 'QE/1/C1', delay: 300 }
+      ]
+    };
+
+    function appendOutput(text, isCommand = false) {
+      // Remove cursor line
+      const cursorLine = terminalOutput.querySelector('.cursor');
+      if (cursorLine) cursorLine.parentElement.remove();
+
+      const lines = text.split('\n');
+      lines.forEach(line => {
+        const div = document.createElement('div');
+        div.className = 'terminal-line';
+        if (isCommand) div.classList.add('command');
+        else if (line.startsWith('>')) div.classList.add('command');
+        else if (line.includes('ERROR') || line.includes('INVALID')) div.classList.add('error');
+        else if (line.includes('SUCCESS') || line.includes('COMPLETE') || line.includes('ADDED') || line.includes('SOLD') || line.includes('ISSUED') || line.includes('PRICED')) div.classList.add('success');
+        else if (line.includes('FARE') || line.includes('QUOTE') || line.includes('AVAILABILITY')) div.classList.add('info');
+        div.textContent = line;
+        terminalOutput.appendChild(div);
+      });
+
+      // Add new cursor line
+      const cursorDiv = document.createElement('div');
+      cursorDiv.className = 'terminal-line prompt';
+      cursorDiv.innerHTML = '<span class="prompt">></span> <span class="cursor" aria-hidden="true">_</span>';
+      terminalOutput.appendChild(cursorDiv);
+      terminalOutput.scrollTop = terminalOutput.scrollHeight;
+    }
+
+    function processCommand(cmd) {
+      const upperCmd = cmd.trim().toUpperCase();
+
+      if (responses[upperCmd]) {
+        appendOutput(responses[upperCmd]);
+        return;
+      }
+
+      // Partial matching for parameterized commands
+      for (const [key, value] of Object.entries(responses)) {
+        if (key.includes('/') && upperCmd.startsWith(key.substring(0, key.indexOf('/') + 1))) {
+          appendOutput(value);
+          return;
+        }
+      }
+
+      appendOutput(`> ${cmd}\nCOMMAND NOT RECOGNIZED: ${cmd}\nTYPE HELP FOR AVAILABLE COMMANDS`);
+    }
+
+    function runScenario(scenarioName) {
+      if (scenarioRunning) return;
+      scenarioRunning = true;
+      scenarioQueue = [...scenarios[scenarioName]];
+
+      // Disable all demo buttons
+      demoBtns.forEach(btn => btn.disabled = true);
+      const activeBtn = document.querySelector(`[data-scenario="${scenarioName}"]`);
+      if (activeBtn) activeBtn.textContent = 'Running...';
+
+      appendOutput(`\n=== STARTING DEMO: ${scenarioName.toUpperCase()} ===\n`);
+
+      function runNext() {
+        if (scenarioQueue.length === 0) {
+          appendOutput('\n=== DEMO COMPLETE ===\n');
+          scenarioRunning = false;
+          demoBtns.forEach(btn => { btn.disabled = false; btn.textContent = 'Run Demo'; });
+          return;
+        }
+
+        const step = scenarioQueue.shift();
+        appendOutput(`> ${step.cmd}`, true);
+        processCommand(step.cmd);
+        setTimeout(runNext, step.delay);
+      }
+      runNext();
+    }
+
+    // Event listeners
+    terminalInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        const cmd = terminalInput.value.trim();
+        if (cmd) {
+          appendOutput(`> ${cmd}`, true);
+          processCommand(cmd);
+          terminalInput.value = '';
+        }
+      }
+    });
+
+    quickBtns.forEach(btn => {
+      btn.addEventListener('click', () => processCommand(btn.dataset.cmd));
+    });
+
+    demoBtns.forEach(btn => {
+      btn.addEventListener('click', () => runScenario(btn.dataset.scenario));
+    });
+
+    terminalInput.focus();
+
+    // ============ Sidebar Navigation ============
+    const navToggle = document.getElementById('nav-toggle');
+    const sidebar = document.getElementById('sidebar');
+    const sidebarOverlay = document.getElementById('sidebar-overlay');
+    const sidebarLinks = document.querySelectorAll('.sidebar-list a');
+
+    navToggle.addEventListener('click', () => {
+      const isOpen = sidebar.classList.toggle('open');
+      sidebarOverlay.classList.toggle('open');
+      navToggle.setAttribute('aria-expanded', isOpen);
+    });
+
+    sidebarOverlay.addEventListener('click', () => {
+      sidebar.classList.remove('open');
+      sidebarOverlay.classList.remove('open');
+      navToggle.setAttribute('aria-expanded', 'false');
+    });
+
+    // Highlight active sidebar link on scroll
+    const sections = document.querySelectorAll('.content-section[id]');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          sidebarLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-100px 0px -66%' });
+
+    sections.forEach(section => observer.observe(section));
+
+    // ============ Progress Bar ============
+    const progressBar = document.getElementById('progress-bar');
+    window.addEventListener('scroll', () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrollPercent = scrollTop / docHeight;
+      progressBar.style.transform = `scaleX(${scrollPercent})`;
+    });
+
+    // ============ Smooth Scroll for Anchor Links ============
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        const targetId = this.getAttribute('href');
+        if (targetId === '#') return;
+        const target = document.querySelector(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          // Close mobile sidebar
+          sidebar.classList.remove('open');
+          sidebarOverlay.classList.remove('open');
+          navToggle.setAttribute('aria-expanded', 'false');
+          // Update URL
+          history.pushState(null, null, targetId);
+        }
+      });
+    });
+
+    // ============ Keyboard Navigation ============
+    document.addEventListener('keydown', (e) => {
+      // Escape closes mobile sidebar
+      if (e.key === 'Escape') {
+        sidebar.classList.remove('open');
+        sidebarOverlay.classList.remove('open');
+        navToggle.setAttribute('aria-expanded', 'false');
+      }
+      // Ctrl/Cmd + K focuses terminal input
+      if ((e.ctrlKey || e.metaKey) && e.key === 'k') {
+        e.preventDefault();
+        terminalInput.focus();
+      }
+    });
+
+    // ============ PWA Support ============
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js').catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>

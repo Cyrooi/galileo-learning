@@ -1,0 +1,33 @@
+{
+  "name": "galileo-learning",
+  "version": "1.0.0",
+  "description": "Galileo GDS Complete Reference Guide - Interactive Web App with Terminal Simulator",
+  "main": "web/index.html",
+  "scripts": {
+    "start": "python -m http.server 8000 -d web",
+    "start:node": "npx serve web",
+    "test": "node tests/test-galileo-commands.js",
+    "test:install": "npm install playwright && npx playwright install chromium",
+    "build:pptx": "node docs/galileo_learning_pptx.js",
+    "build:pdf": "python docs/galileo_learning_pdf.py",
+    "deploy": "gh-pages -d web"
+  },
+  "keywords": [
+    "galileo",
+    "gds",
+    "travel",
+    "booking",
+    "terminal",
+    "simulator",
+    "pwa"
+  ],
+  "author": "",
+  "license": "MIT",
+  "devDependencies": {
+    "playwright": "^1.66.1",
+    "serve": "^14.2.0"
+  },
+  "dependencies": {
+    "pptxgenjs": "^3.12.0"
+  }
+}
