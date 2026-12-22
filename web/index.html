@@ -1860,9 +1860,13 @@ TKT/ET            (Ticket flight only)</code></pre>
         if (cmd === 'HELP') return this.handleHelp(args);
         if (cmd === 'CL') return this.handleClear();
 
-        // Require sign-in for operational commands
+        // Safe mode: auto-sign in for training purposes (no login required)
         if (!this.state.session.signedIn) {
-          return 'ERROR: NOT SIGNED IN\nUSE SI/AGENTID/PASSWORD TO SIGN IN';
+          this.state.session.signedIn = true;
+          this.state.session.agentId = 'TRAIN001';
+          this.state.session.pcc = 'DEMO123';
+          this.state.session.dutyCode = 'AGT';
+          this.state.session.signInTime = new Date();
         }
 
         // System info
@@ -2250,7 +2254,24 @@ UA091 1530 1830 789  DAILY  0  M`;
       }
 
       handleFlightDetails(args) {
-        if (!args[0]) return 'INVALID FORMAT: FD/FLIGHT/DATE';
+        // FD without args = Fare Display for last availability search
+        if (!args[0]) {
+          if (!this.state.availability.results.length) return 'NO AVAILABILITY DISPLAY - RUN AV FIRST';
+
+          let output = `FARE DISPLAY  ${this.state.availability.date.toUpperCase()}  ${this.state.availability.origin}  ${this.state.availability.destination}`;
+          if (this.state.availability.cabinClass) output += `  C-${this.state.availability.cabinClass}`;
+
+          const fareEngine = new FareEngine();
+          this.state.availability.results.forEach((f, i) => {
+            const baseFare = fareEngine.getBaseFare(f.dep, f.arr, this.state.availability.cabinClass || 'Y');
+            const tax = Math.round(baseFare * 0.15);
+            const total = baseFare + tax;
+            output += `\n${i+1}  ${f.flight}  ${f.dep}-${f.arr}  ${this.state.availability.cabinClass || 'Y'}  ${baseFare}  ${tax}  ${total}  ${f.depTime}${f.arrTime}`;
+          });
+          return output;
+        }
+
+        // FD/FLIGHT/DATE = Flight details for specific flight
         const [flight, date] = args;
         return `FLIGHT DETAILS  ${flight}  ${date || '15DEC'}
 EQUIPMENT: BOEING 777-300ER (77W)
@@ -2925,147 +2946,6 @@ TOMORROW: 16C LIGHT RAIN
       appendOutput: (text, isCommand) => appendOutput(text, isCommand)
     });
 
-      'AV/LON-NYC/15DEC': `FLIGHTS  15DEC  LON  NYC  *AVAILABILITY*
-1  BA178  LHR  JFK  1030  1330  77W  0  Y9 B9 M9 H9 Q9 K9
-2  AA100  LHR  JFK  1100  1400  772  0  Y7 B7 M7 H7 Q7
-3  VS003  LHR  JFK  1230  1530  A359  0  Y5 B5 M5 H5
-4  DL001  LHR  JFK  1400  1700  339  0  Y4 B4 M4 H4
-5  UA091  LHR  JFK  1530  1830  789  0  Y3 B3 M3 H3
-6  BA174  LHR  JFK  1700  2000  77W  0  Y2 B2 M2 H2`,
-
-      'AV/LHR-JFK/15DEC': `FLIGHTS  15DEC  LHR  JFK  *AVAILABILITY*
-1  BA178  LHR  JFK  1030  1330  77W  0  Y9 B9 M9 H9 Q9 K9
-2  AA100  LHR  JFK  1100  1400  772  0  Y7 B7 M7 H7 Q7
-3  VS003  LHR  JFK  1230  1530  A359  0  Y5 B5 M5 H5
-4  DL001  LHR  JFK  1400  1700  339  0  Y4 B4 M4 H4
-5  UA091  LHR  JFK  1530  1830  789  0  Y3 B3 M3 H3
-6  BA174  LHR  JFK  1700  2000  77W  0  Y2 B2 M2 H2`,
-
-      'FQ/LON-NYC': `FARE QUOTE  LON  NYC
-FARE BASIS  OW/RT  CURRENCY  AMOUNT  RULES
-Y           RT     GBP       845.00  NR/AP14
-B           RT     GBP       625.00  NR/AP21/MAX3M
-M           RT     GBP       545.00  NR/AP30/MAX1M
-H           RT     GBP       485.00  NR/AP45/MAX3W
-Q           RT     GBP       425.00  NR/AP60/MAX2W
-K           RT     GBP       375.00  NR/AP90/MAX1W`,
-
-      'FQ/LHR-JFK': `FARE QUOTE  LHR  JFK
-FARE BASIS  OW/RT  CURRENCY  AMOUNT  RULES
-Y           RT     USD       1250.00  NR/AP14
-B           RT     USD       950.00   NR/AP21/MAX3M
-M           RT     USD       825.00   NR/AP30/MAX1M`,
-
-      'FD': `FARE DISPLAY FOR SELECTED LINE
-LINE 1: BA178  LHR-JFK  15DEC
-FARE BASIS: Y
-CURRENCY: GBP
-AMOUNT: 845.00
-TAX: 125.00
-TOTAL: 970.00
-RULES: NR/AP14/MIN3D/MAX1Y
-CHANGES: PERMITTED WITH FEE
-REFUND: NON-REFUNDABLE`,
-
-      'NM/SMITH/JOHN MR': `NAME FIELD ADDED
-1.SMITH/JOHN MR`,
-
-      'AP/LON1234567': `PHONE FIELD ADDED
-AP LON1234567`,
-
-      'TK/TL-10DEC/1700': `TICKETING TIME LIMIT SET
-TL 10DEC 1700`,
-
-      'RF/JOHN SMITH': `RECEIVED FROM ADDED
-RF JOHN SMITH`,
-
-      'SS/1/Y': `SEGMENT SOLD
-1 BA178 Y 15DEC LHRJFK HK1  1030 1330  *1A/E*`,
-
-      'SS/1/C': `SEGMENT SOLD
-1 BA178 C 15DEC LHRJFK HK1  1030 1330  *1A/E*`,
-
-      'FP': `PNR PRICED SUCCESSFULLY
-1.SMITH/JOHN MR  ADT  GBP  970.00
-TOTAL: GBP  970.00`,
-
-      'TKT/ET': `E-TICKET ISSUED
-TKT  0123456789012  SMITH/JOHN MR
-BA178  Y  15DEC  LHRJFK  HK1
-FARE: GBP 970.00  TAX: GBP 125.00
-TOTAL: GBP 1095.00`,
-
-      '*R': `PNR RETRIEVED - RECLOC: ABC123
-1.SMITH/JOHN MR
-1 BA178 Y 15DEC LHRJFK HK1  1030 1330
-AP LON1234567
-TK TL 10DEC 1700
-RF JOHN SMITH
-FP GBP 970.00
-TK 0123456789012 ET`,
-
-      'QN/0': `QUEUE 0 - GENERAL
-COUNT: 3 PNRs
-1. RECLOC: XYZ789  NAME: BROWN/TOM
-2. RECLOC: DEF456  NAME: WILSON/JANE
-3. RECLOC: GHI123  NAME: DAVIS/MIKE`,
-
-      'HA/LON/15DEC/3': `HOTEL AVAILABILITY  LON  15DEC  3 NIGHTS
-1  HILTON LONDON  LHR  SGL  GBP 185.00  DBL  GBP 220.00
-2  MARRIOTT REGENTS  LON  SGL  GBP 210.00  DBL  GBP 250.00
-3  HOLIDAY INN  LHR  SGL  GBP 145.00  DBL  GBP 175.00
-4  PREMIER INN  LON  SGL  GBP 95.00  DBL  GBP 120.00`,
-
-      'CA/LON/15DEC-1000/18DEC-1000': `CAR AVAILABILITY  LON  15DEC-1000  18DEC-1000
-1  HERTZ  ECAR  GBP 45.00/DAY  CDW INCL
-2  AVIS  CCAR  GBP 55.00/DAY  CDW INCL
-3  ENTERPRISE  ICAR  GBP 65.00/DAY  CDW INCL
-4  SIXT  FCAR  GBP 75.00/DAY  CDW INCL`,
-
-      'SI/TRAIN001/PASS123': `SIGN-IN SUCCESSFUL
-AGENT: TRAIN001
-PCC: DEMO123
-DUTY: AGT
-TIME: 09:30 GMT`,
-
-      'DN/BA': `DECODE: BA = BRITISH AIRWAYS`,
-
-      'EM/AMERICAN': `ENCODE: AMERICAN = AA`,
-
-      'DN/LON': `DECODE: LON = LONDON (ALL AIRPORTS)
-LHR - HEATHROW
-LGW - GATWICK
-STN - STANSTED
-LTN - LUTON
-LCY - CITY`,
-
-      'FR/YRTEE': `FARE RULES FOR YRTEE
-CATEGORY: ECONOMY FULL FARE
-ADVANCE PURCHASE: 14 DAYS
-MINIMUM STAY: 3 DAYS / SUNDAY RULE
-MAXIMUM STAY: 1 YEAR
-CHANGES: PERMITTED - FEE GBP 50.00
-REFUND: NON-REFUNDABLE
-ENDORSEMENTS: NONREF/CHGFEE`,
-
-      'SR/MEAL-VGML/P1': `SSR ADDED
-SR MEAL-VGML/P1`,
-
-      'SM/1': `SEAT MAP  BA178  15DEC  LHR-JFK  77W
-BUSINESS (48 seats):  1A 1K 2A 2K 3A 3K 4A 4K 5A 5K 6A 6K 7A 7K 8A 8K
-PREMIUM ECO (40):   10A 10B 10C 10D 10E 10F 10G 10H 10J 10K
-ECONOMY (220):      11A 11B 11C 11D 11E 11F 11G 11H 11J 11K
-                    ... (available seats shown as numbers)`,
-
-      'ET': `END TRANSACTION COMPLETE
-PNR SAVED - RECLOC: ABC123`,
-
-      'SO': `SIGN OUT COMPLETE
-AGENT TRAIN001 SIGNED OUT`,
-
-      'CL': ``,
-    };
-
     // Demo scenarios
     const scenarios = {
       'roundtrip': [
@@ -3215,6 +3095,20 @@ AGENT TRAIN001 SIGNED OUT`,
           processCommand(cmd);
           terminalInput.value = '';
         }
+      }
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      // Ctrl+K to focus terminal
+      if (e.ctrlKey && e.key === 'k') {
+        e.preventDefault();
+        terminalInput.focus();
+      }
+      // Escape to clear input
+      if (e.key === 'Escape') {
+        terminalInput.value = '';
+        terminalInput.blur();
       }
     });
 
