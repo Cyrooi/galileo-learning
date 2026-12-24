@@ -1,0 +1,39 @@
+{
+  "name": "Galileo GDS Complete Reference Guide",
+  "short_name": "Galileo GDS",
+  "description": "Comprehensive Galileo GDS commands reference with interactive terminal simulator for travel agency training",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#1B2A4A",
+  "theme_color": "#1B2A4A",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect fill='%23E86C00' width='100' height='100' rx='20'/><text x='50' y='68' font-size='50' text-anchor='middle' fill='white' font-weight='bold' font-family='Arial'>G</text></svg>",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["education", "reference", "travel"],
+  "shortcuts": [
+    {
+      "name": "Interactive Terminal",
+      "short_name": "Terminal",
+      "description": "Practice Galileo commands in the terminal simulator",
+      "url": "/#intro"
+    },
+    {
+      "name": "Quick Reference",
+      "short_name": "Quick Ref",
+      "description": "Essential commands at a glance",
+      "url": "/#quickref"
+    },
+    {
+      "name": "Practice Demos",
+      "short_name": "Demos",
+      "description": "Guided booking scenarios",
+      "url": "/#demos"
+    }
+  ]
+}
